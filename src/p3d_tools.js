@@ -111,72 +111,20 @@ function graphData(){
   PCS.forEach(function(p){(p.convictions||[]).forEach(function(c){if(c[1])edge(p.name,c[1],'touch',c[0]);});});
   return {nodes:list,edges:edges,node:node,edge:edge};
 }
-function addLinkLayer(G){
-  function has(a,b){return G.edges.some(function(e){return (e.a===a&&e.b===b)||(e.a===b&&e.b===a);});}
-  allEntries().forEach(function(en){var x=en.x;if(!x||!x.name||!x.ties)return;
-    x.ties.filter(gmOk).forEach(function(t){var txt=typeof t==='string'?t:(t.text||''),m,re=/\[\[([^\]|]+)/g;
-      while((m=re.exec(txt))){var n=m[1].trim();if(same(n,x.name))continue;var a=G.node(x.name),b=G.node(n);if(!has(a,b))G.edge(x.name,n,'link','',typeof t!=='string'&&t.gm);}});});
-  allPeople().forEach(function(p){['clan','sect'].forEach(function(f){if(p[f]&&LINKS[p[f]]){var a=G.node(p.name),b=G.node(p[f]);if(!has(a,b))G.edge(p.name,p[f],'link','');}});});
-}
 var NOTE_COLORS={loresheets:'#F2E3B3',merits:'#7FE0C4',places:'#5C8DF0',domains:'#3F9FA8',clans:'#FF5A6E',sects:'#C9CED6',
   disciplines:'#C9A2F2',rituals:'#F0C75E',predators:'#F08A5D',threats:'#9FB9D1',players:'#E8B04B'};
 function clanColor(c){return (typeof CLAN_COLORS!=='undefined'&&CLAN_COLORS[c])||'#9A93A6';}
-var WEB_OFF={},WEB_LINKS=false,WEB_COLOR='clan',WEB_GROUP='',WEB_PATH={a:'',b:''};
+var WEB_OFF={},WEB_COLOR='clan';
 var WEB_DBG=null;
 var WEB_VB=null;
-function webPath(G,a,b){
-  var A=null,B=null;G.nodes.forEach(function(n){if(n.name===a)A=n;if(n.name===b)B=n;});
-  if(!A||!B||A===B)return null;
-  var prev=new Map(),q=[A];prev.set(A,null);
-  while(q.length){var cur=q.shift();if(cur===B)break;
-    G.edges.forEach(function(e){var o=e.a===cur?e.b:e.b===cur?e.a:null;if(o&&!prev.has(o)){prev.set(o,{n:cur,e:e});q.push(o);}});}
-  if(!prev.has(B))return {nodes:[],edges:[]};
-  var ns=[B],es=[],c=B;while(prev.get(c)){es.unshift(prev.get(c).e);c=prev.get(c).n;ns.unshift(c);}
-  return {nodes:ns,edges:es};
-}
 function viewWeb(t){
-  var G=graphData();
-  if(WEB_LINKS)addLinkLayer(G);
-  var types=Object.keys(REL_TYPES).filter(function(k){return k!=='link';});
-  var filt='<div class="filt">'+types.map(function(k){var n=G.edges.filter(function(e){return e.type===k;}).length;
-    return '<button class="mini'+(WEB_OFF[k]?' off':'')+'" data-f="'+k+'"><i style="background:'+REL_TYPES[k][1]+'"></i>'+REL_TYPES[k][0]+' '+n+'</button>';}).join('')+'</div>';
-  var layers='<div class="filt"><span class="filt-l">слои</span>'+
-    '<button class="mini'+(WEB_LINKS?'':' off')+'" data-w="links"><i style="background:'+REL_TYPES.link[1]+'"></i>Упоминания</button>'+
-    '<span class="filt-l">цвет узлов</span>'+
-    '<button class="mini'+(WEB_COLOR==='clan'?'':' off')+'" data-w="cclan">по клану</button>'+
-    '<button class="mini'+(WEB_COLOR==='kind'?'':' off')+'" data-w="ckind">по роли</button></div>';
-  var clans=[],sects=[];G.nodes.forEach(function(n){if(n.clan&&clans.indexOf(n.clan)<0)clans.push(n.clan);if(n.sect&&sects.indexOf(n.sect)<0)sects.push(n.sect);});
-  clans.sort();sects.sort();
-  if(WEB_GROUP&&clans.indexOf(WEB_GROUP)<0&&sects.indexOf(WEB_GROUP)<0)WEB_GROUP='';
-  var groups='<div class="filt"><span class="filt-l">показать</span><button class="mini'+(WEB_GROUP?' off':'')+'" data-g="">всех</button>'+
-    clans.map(function(c){return '<button class="mini'+(WEB_GROUP===c?'':' off')+'" data-g="'+esc(c)+'"><i style="background:'+clanColor(c)+'"></i>'+esc(c)+'</button>';}).join('')+
-    sects.map(function(c){return '<button class="mini'+(WEB_GROUP===c?'':' off')+'" data-g="'+esc(c)+'">'+esc(c)+'</button>';}).join('')+'</div>';
-  if(WEB_GROUP&&G.node)allPeople().forEach(function(p){if(p.clan===WEB_GROUP||p.sect===WEB_GROUP)G.node(p.name);});
-  if(WEB_GROUP){var keep=G.nodes.filter(function(n){return n.clan===WEB_GROUP||n.sect===WEB_GROUP;});
-    G={nodes:keep,edges:G.edges.filter(function(e){return keep.indexOf(e.a)>-1&&keep.indexOf(e.b)>-1;})};}
-  var vis={nodes:G.nodes,edges:G.edges.filter(function(e){return !WEB_OFF[e.type];})};
-  var names=G.nodes.map(function(n){return n.name;}).sort(function(a,b){return a.localeCompare(b,'ru');});
-  function opts(cur){return '<option value="">— кто —</option>'+names.map(function(n){return '<option'+(n===cur?' selected':'')+'>'+esc(n)+'</option>';}).join('');}
-  var path=WEB_PATH.a&&WEB_PATH.b?webPath(vis,WEB_PATH.a,WEB_PATH.b):null,pathTxt='';
-  if(path){pathTxt=path.nodes.length?path.nodes.map(function(n,i){var e=path.edges[i];
-      return nameLink(n.name)+(e?' <span class="pstep" style="color:'+REL_TYPES[e.type][1]+'">— '+esc(REL_TYPES[e.type][0].toLowerCase())+' —</span> ':'');}).join('')
-    :'Между ними нет цепочки связей (с учётом выключенных слоёв и фильтров).';}
-  var pathUi='<div class="filt webpath"><span class="filt-l">путь</span><select id="wpA">'+opts(WEB_PATH.a)+'</select><span class="filt-l">→</span><select id="wpB">'+opts(WEB_PATH.b)+'</select>'+
-    (WEB_PATH.a||WEB_PATH.b?'<button class="mini" data-w="pclear">сбросить</button>':'')+'</div>'+(pathTxt?'<div class="web-info on">'+pathTxt+'</div>':'');
   var VB=BONDS.filter(gmOk);
   var bonds=VB.length?tableHtml({head:['Раб уз','Регнант','Ступень','Заметка'],rows:VB.map(function(b){return ['[['+b.thrall+']]','[['+b.regnant+']]','•'.repeat(b.level||1),b.note||''];})}).replace(/<td>(•+)<\/td>/g,function(_,v){return '<td>'+dots(v.length,3)+'</td>';})
     :emptyBox('Кровных уз пока нет','Ничья кровь ещё никого не держит.');
-  var inner=(canGm()?'<div class="gmrow">'+gmToggleHtml()+'</div>':'')+filt+layers+groups+pathUi+
-    (G.nodes.length?'<div class="web'+(path?' haspath':'')+'" id="web"></div><div class="web-info" id="webInfo"></div><p class="hint">Тяните узлы. Нажмите на узел, чтобы открыть заметку, на линию — чтобы прочитать, что это за связь. Колесо мыши или кнопки в углу — масштаб; перетаскивание фона — панорама.</p>'
-      :emptyBox('Граф пуст','Отношения, кровные узы, долги, сиры и Якоря персонажей сложатся здесь в сеть.'))+
+  var inner=(canGm()?'<div class="gmrow">'+gmToggleHtml()+'</div>':'')+'<div id="kgbox"></div>'+
     section('Кровные узы',VB.length,bonds+'<div class="note"><b>Ступени</b>Первый глоток — симпатия. Второй — сильная привязанность. Третий — полные узы: регнант становится центром жизни раба. Узы слабеют, если не пить из регнанта долгое время.</div>');
-  toolShell(t,'Кто кого любит, кто кому служит и чья кровь держит кого на поводке. Граф собирается из всех данных кодекса.',inner);
-  if(G.nodes.length) drawWeb(G,{path:path&&path.nodes.length?path:null,info:document.getElementById('webInfo')});
-  [].forEach.call(app.querySelectorAll('[data-f]'),function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-f');WEB_OFF[k]=!WEB_OFF[k];viewWeb(t);});});
-  [].forEach.call(app.querySelectorAll('[data-w]'),function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-w');
-    if(k==='links')WEB_LINKS=!WEB_LINKS;else if(k==='cclan')WEB_COLOR='clan';else if(k==='ckind')WEB_COLOR='kind';else if(k==='pclear')WEB_PATH={a:'',b:''};viewWeb(t);});});
-  [].forEach.call(app.querySelectorAll('[data-g]'),function(b){b.addEventListener('click',function(){WEB_GROUP=b.getAttribute('data-g');viewWeb(t);});});
-  ['wpA','wpB'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('change',function(){WEB_PATH[id==='wpA'?'a':'b']=el.value;viewWeb(t);});});
+  toolShell(t,'Связи города папками: группа › клан › заметка › роль. Заметку открывает кнопка над графом.',inner);
+  kgView(document.getElementById('kgbox'));
 }
 function drawWeb(G,opt){
   opt=opt||{};

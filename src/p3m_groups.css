@@ -1,0 +1,29 @@
+#kgbox{--kg-bg:#141017;--kg-line:#2C2430;color:#EDE6DA;margin:6px 0 26px}
+#kgbox .kg-top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+#kg-crumbs{font-size:15px}#kg-crumbs a{color:#E0A93A;cursor:pointer;text-decoration:underline}#kg-crumbs span{color:#6B6370;margin:0 4px}
+#kgbox .kg-wk{font-size:12.5px;color:#BDB3A6}
+#kg-chips{margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}#kg-chips .chip{font-size:12px;background:#1C1720;border:1px solid #3A3140;border-radius:20px;padding:3px 10px;color:#BDB3A6}
+#kg-chips a.chip{cursor:pointer;text-decoration:none}#kg-chips a.chip.note{background:#B3132B;color:#fff;border-color:#B3132B;font-weight:600;padding:6px 14px}
+#kg-stage{background:var(--kg-bg);border:1px solid var(--kg-line);border-radius:14px;overflow:hidden}
+#kgbox .gsvg{width:100%;height:auto;display:block}
+#kgbox .node{cursor:pointer}#kgbox .gnode rect,#kgbox .gnode .tab{fill:#231B27;stroke:#C9A44C;stroke-width:2}#kgbox .gnode:hover rect{fill:#2E2333}
+#kgbox .gnode.rel rect,#kgbox .gnode.rel .tab{fill:#1F1E2A;stroke:#8FA3D8}
+#kgbox .gnode.asm rect,#kgbox .gnode.asm .tab{fill:#1A1A22;stroke:#8FB8DE;stroke-dasharray:2 5;stroke-width:2.5}
+#kgbox .pnode rect{fill:#1E1820;stroke-width:2.2}#kgbox .pnode .tab{stroke:none}#kgbox .pnode:hover rect{fill:#2A2130}
+#kgbox .node.gm rect{stroke-dasharray:6 4}
+#kgbox .self rect{fill:#2A1F2C;stroke-width:3}
+#kgbox .gt{fill:#F3EBDD;font:600 19px Georgia,serif;text-anchor:middle}#kgbox .gs{fill:#A89F93;font-size:12.5px;text-anchor:middle}
+#kgbox .pt{fill:#F0E8DC;font:600 13.5px system-ui,sans-serif;text-anchor:middle}#kgbox .ps{fill:#A89F93;font-size:11px;text-anchor:middle}
+#kgbox .st{fill:#FFF4E6;font:600 18px Georgia,serif;text-anchor:middle}#kgbox .so{fill:#E0A93A;font-size:13px;text-anchor:middle}
+#kgbox .gsvg.ph .pt{font-size:17px}#kgbox .gsvg.ph .ps{font-size:13px}#kgbox .gsvg.ph .gt{font-size:21px}#kgbox .gsvg.ph .gs{font-size:15px}#kgbox .gsvg.ph .st{font-size:21px}#kgbox .gsvg.ph .so{font-size:15px}
+#kgbox .multi circle{fill:#E0A93A}#kgbox .multi text{fill:#1A1410;font:700 10px sans-serif;text-anchor:middle}
+#kgbox .edge{opacity:.85}#kgbox .ehit,#kgbox .elab{cursor:pointer}#kgbox .elab text{fill:#F3EBDD;font:700 12px sans-serif;text-anchor:middle}
+#kg-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 2px;font-size:12px;color:#A89F93}
+#kg-legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
+#kg-legend .lk b{display:inline-block;width:22px;margin-right:5px;vertical-align:middle}
+#kgbox .sol{border-top:3px solid #CFC6BA}#kgbox .dsh{border-top:3px dashed #CFC6BA}#kgbox .dot{width:auto!important;background:#E0A93A;color:#1A1410;border-radius:9px;padding:0 4px;font-size:10px}
+#kgbox .asmk{border:2px dotted #8FB8DE;height:10px;border-radius:4px}
+#kg-panel{background:#1A1520;border:1px solid var(--kg-line);border-radius:12px;padding:12px 16px;margin-top:10px;min-height:60px;color:#EDE6DA}
+#kg-panel h3{margin:2px 0 6px;font:600 17px Georgia,serif}#kg-panel ul{padding-left:18px;margin:6px 0}#kg-panel li{margin:6px 0}
+#kg-panel small{color:#A89F93}#kg-panel .hint{color:#A89F93;margin:4px 0}
+#kgbox .gmtag{font-style:normal;font-size:11px;background:#B3132B;color:#fff;border-radius:4px;padding:0 5px}

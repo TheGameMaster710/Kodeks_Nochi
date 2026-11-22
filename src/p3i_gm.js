@@ -18,8 +18,9 @@ function removeGmLayer(){
   dropGml(RELATIONS);dropGml(BONDS);dropGml(BOONS);
   GM_STATE.count=0;GM_STATE.miss=[];
 }
+var GM_KG={groups:[],links:[]};
 function applyGmLayer(L){
-  removeGmLayer();
+  removeGmLayer();GM_KG={groups:[],links:[]};
   if(!L) return;
   var n=0,miss=[];
   (L.notes||[]).forEach(function(note){
@@ -40,6 +41,7 @@ function applyGmLayer(L){
   [['relations',RELATIONS],['bonds',BONDS],['boons',BOONS]].forEach(function(p){
     (L[p[0]]||[]).forEach(function(r){var o={};for(var k in r)o[k]=r[k];o.gm=true;o._gml=true;p[1].push(o);n++;});
   });
+  GM_KG={groups:(L.kgroups||[]),links:(L.klinks||[])};
   GM_STATE.count=n;GM_STATE.miss=miss;
 }
 function gmRerender(){
