@@ -169,7 +169,7 @@ function drawWeb(G,opt){
   var FIT=(function(){var a=1e9,b=-1e9,c=1e9,d=-1e9;N.forEach(function(n){var hw=String(n.name).length*4.3+8;
       a=Math.min(a,n.x-hw);b=Math.max(b,n.x+hw);c=Math.min(c,n.y-40);d=Math.max(d,n.y+26);});
     if(!N.length){a=0;b=W;c=0;d=H;}
-    var w=Math.max(W,b-a+40),h=Math.max(H,d-c+40);if(h/w<H/W)h=w*H/W;else w=h*W/H;
+    var _gx=document.documentElement.getAttribute('data-ui')==='grim'?.45:1,w=Math.max(W*_gx,b-a+70),h=Math.max(H*_gx,d-c+70);if(h/w<H/W)h=w*H/W;else w=h*W/H;
     return {x:(a+b)/2-w/2,y:(c+d)/2-h/2,w:w,h:h};})();
   var sig=[W,H,FIT.x,FIT.y,FIT.w].map(Math.round).join(',');
   if(!opt.local&&(!WEB_VB||WEB_VB.sig!==sig)) WEB_VB={x:FIT.x,y:FIT.y,w:FIT.w,h:FIT.h,sig:sig};

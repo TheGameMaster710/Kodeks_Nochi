@@ -179,6 +179,8 @@ function enter(el,kind){
 var SEEN={};
 function decorate(){
   try{
+    /* оформление «Журнал» (p3x_grim.js): прежние темы и сцены страниц отключаются, шторки переходов остаются */
+    if(ROOT.getAttribute('data-ui')==='grim'){applyTheme(null);var d0=document.getElementById('rdDeco');if(d0)d0.innerHTML='';return;}
     var k=routeKey();
     if(!k){applyTheme(null);var dd=document.getElementById('rdDeco');if(dd)dd.innerHTML='';return;}
     var app=document.getElementById('app');
@@ -1133,6 +1135,111 @@ WIPES.folder=function(W,fn){var H=innerHeight,Wd=innerWidth;
       [bg,[{opacity:1},{opacity:1,offset:.2},{opacity:0,offset:.6},{opacity:0}],900,'ease-out']);
   },70);};
   return seq(inA,go,outA);};
+/* ── v2.39: «Журнал дела» — шторка личностей в оформлении «Журнал». Кожаный переплёт с золотым тиснением и знаком
+   раздела, ремень с сургучной печатью; печать трескается, обложка и два листа переворачиваются, под ними точная копия
+   книги заметки, на которой проявляются портрет, имя чернилами и штамп дела; копия растворяется в настоящей книге ── */
+HOLD_OF.journal=3800;
+function gxPerson(hid){try{for(var i=0;i<PEOPLE.length;i++)if(PEOPLE[i].id===hid)return PEOPLE[i];}catch(e){}return null;}
+function gxTf(el){var t=getComputedStyle(el).transform;return t&&t!=='none'?t:'';}
+WIPES.journal=function(W,fn){var H=innerHeight,Wd=innerWidth,ph=Wd<700,P=gxPerson(W.dataset.hid);
+  var bg=dv(W,'inset:0;tex:grain;background:radial-gradient(ellipse at 46% 40%,#2B2018,#120E0B 62%,#0A0807);opacity:0');
+  var halo=dv(bg,'left:-20%;top:-20%;width:90%;height:90%;background:radial-gradient(closest-side,rgba(255,190,110,.10),rgba(255,170,90,.04) 55%,transparent);border-radius:50%');
+  micro(halo,[{transform:'translate(0,0) scale(1)'},{transform:'translate(2%,1.5%) scale(1.04)'}],5200,0,{dir:'alternate'});
+  var motes=[];for(var i=0;i<(ph?9:18);i++){var z=i%5?rn(1,2.2):rn(4,7),m=dv(bg,'left:'+rn(4,96).toFixed(1)+'%;top:'+rn(6,94).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;border-radius:50%;background:rgba(255,'+(196+(i%3)*14)+',150,'+(z>3?.22:rn(.35,.65)).toFixed(2)+')'+(z>3?';filter:blur(2px)':''));motes.push(m);}
+  motes.forEach(function(m,k){micro(m,[{transform:'translate(0,0)'},{transform:'translate('+rn(-16,16).toFixed(0)+'px,'+rn(-26,-8).toFixed(0)+'px)'}],rn(3600,6800),k*40,{dir:'alternate'});});
+  var inA=[[bg,[{opacity:0},{opacity:1}],320,'ease-in']],outA=[];
+  var A=function(el,kf,dl,du,ez){return el.animate(kf,{duration:du*TSc,delay:dl*TSc,easing:EZ[ez]||ez||EZ.ease,fill:'both'});};
+  function build(book){settleApp();
+    var r=book.getBoundingClientRect(),desk=book.closest('.gx-desk'),top=Math.max(r.top,0),mg=ph?22:42;
+    /* книга целиком в кадре: закрытый журнал стоит по центру экрана, раскрывается там и лишь потом ложится на своё место (урок папки дела v2.33) */
+    var hv=Math.max(160,Math.min(r.bottom-top,H-2*mg)),kS=Math.min(1,(Wd-2*mg)/r.width,(H-2*mg)/hv);
+    var dx=(Wd-r.width*kS)/2-r.left,dy=(H-hv*kS)/2-top,STG='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale('+kS.toFixed(4)+')';
+    var wr=dv(W,'left:'+r.left.toFixed(1)+'px;top:'+top.toFixed(1)+'px;width:'+r.width.toFixed(1)+'px;height:'+hv.toFixed(1)+'px;perspective:'+(ph?1500:2800)+'px;transform-origin:0 0;transform:'+STG);
+    /* точная копия книги: та же разметка в обёртке с тем же data-pg, чтобы вкладки показывали ту же страницу */
+    var clip=dv(wr,'inset:0;overflow:hidden;border-radius:5px'),dk=document.createElement('div');
+    dk.className='gx-desk';dk.setAttribute('data-pg',desk?(desk.getAttribute('data-pg')||'notes'):'notes');
+    dk.style.cssText='display:block;margin:0;position:absolute;left:0;top:'+(r.top-top).toFixed(1)+'px;width:'+r.width.toFixed(1)+'px';
+    var cp=book.cloneNode(true);cp.style.margin='0';[].forEach.call(cp.querySelectorAll('[id]'),function(e){e.removeAttribute('id');});
+    dk.appendChild(cp);clip.appendChild(dk);
+    var L=cp.querySelector('.gx-left'),R=cp.querySelector('.gx-right'),por=L&&L.querySelector('.portrait'),h1=L&&L.querySelector('h1'),cn=L&&L.querySelector('.case-no');
+    var lift=[];if(L)[].forEach.call(L.querySelectorAll('.jcard > *, .jcard-top > *'),function(e){if(e!==por&&e!==h1&&e!==cn&&!e.contains(por)&&!e.contains(h1)&&(e.getBoundingClientRect().top-top-dy)/kS<hv)lift.push(e);});
+    var rs=[];if(R)[].forEach.call(R.children,function(e){var b=e.getBoundingClientRect();if(b.height>0&&(b.top-top-dy)/kS<hv)rs.push(e);});
+    /* листы под обложкой: пергамент с линовкой и красным полем */
+    var lv=[];for(var j=0;j<2;j++){var lf=dv(wr,'inset:'+(4+j*3)+'px '+(6-j*2)+'px '+(4+j*3)+'px 6px;transform-origin:0 50%;transform-style:preserve-3d');
+      var lfa=dv(lf,'inset:0;backface-visibility:hidden;tex:parch;background:linear-gradient(90deg,rgba(60,36,14,.22),transparent 7%),repeating-linear-gradient(180deg,transparent 0 27px,rgba(70,46,22,.16) 27px 28px),linear-gradient(180deg,#EADCB8,#E2D1A9);border-radius:2px 6px 6px 2px;box-shadow:0 1px 0 rgba(0,0,0,.2),inset -18px 0 30px -20px rgba(60,36,14,.45)');
+      dv(lfa,'left:'+(ph?34:62)+'px;top:0;bottom:0;width:1px;background:rgba(158,31,36,.35)');
+      dv(lf,'inset:0;backface-visibility:hidden;transform:rotateY(180deg);tex:parch;background:linear-gradient(270deg,rgba(60,36,14,.25),transparent 8%),#DCCBA2;border-radius:6px 2px 2px 6px');
+      lv.push(lf);}
+    /* обложка: кожа, двойная золотая рамка, звёзды по углам, бинты на корешке */
+    var cv=dv(wr,'inset:-3px -5px -3px -2px;transform-origin:0 50%;transform-style:preserve-3d');
+    var fr=dv(cv,'inset:0;backface-visibility:hidden;border-radius:4px 9px 9px 4px;tex:leather;background:radial-gradient(130% 95% at 34% 28%,#6A2A22,#3E1713 46%,#1F0B09 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.7),inset 0 0 70px rgba(0,0,0,.6),0 34px 70px -14px rgba(0,0,0,.9)');
+    var sp=dv(fr,'left:0;top:0;bottom:0;width:'+(ph?16:28)+'px;border-radius:4px 0 0 4px;background:linear-gradient(90deg,#160806,#3A1511 55%,#240C0A);box-shadow:inset -1px 0 0 rgba(214,180,100,.35)');
+    [18,50,82].forEach(function(y){dv(sp,'left:0;right:0;top:'+y+'%;height:'+(ph?8:12)+'px;margin-top:-6px;background:linear-gradient(180deg,#2A0E0B,#5A221C 45%,#1A0706);box-shadow:0 1px 0 rgba(214,180,100,.25),0 -1px 0 rgba(0,0,0,.6)');});
+    var pad=ph?18:30,f1=dv(fr,'left:'+(pad+(ph?14:26))+'px;right:'+pad+'px;top:'+pad+'px;bottom:'+pad+'px;border:1.5px solid rgba(217,183,106,.75);border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.35)');
+    var f2=dv(fr,'left:'+(pad+(ph?20:34))+'px;right:'+(pad+(ph?6:8))+'px;top:'+(pad+(ph?6:8))+'px;bottom:'+(pad+(ph?6:8))+'px;border:1px solid rgba(217,183,106,.45)');
+    var stars=[];[[0,0],[1,0],[0,1],[1,1]].forEach(function(q){var s=dv(f1,(q[0]?'right':'left')+':-9px;'+(q[1]?'bottom':'top')+':-9px;width:18px;height:18px;background:linear-gradient(135deg,#F4DC94,#C8A75E 50%,#8A6526);-webkit-mask:var(--gx-star) center/contain no-repeat;mask:var(--gx-star) center/contain no-repeat');stars.push(s);});
+    /* знак раздела гравюрой, имя и номер дела золотым тиснением */
+    var ez=Math.round(Math.min(ph?120:180,r.width*.3,hv*.3)),cxp=ph?50:46;
+    var em=dv(fr,'left:'+cxp+'%;top:'+(ph?30:36)+'%;width:'+ez+'px;height:'+ez+'px;margin:'+(-ez/2)+'px 0 0 '+(-ez/2)+'px');
+    var gname=(GART['gx-cameo']?'gx-cameo':(GART.book?'book':null));
+    if(gname)em.innerHTML='<span class="gx-ic draw gxj-emb" style="display:block;width:100%;height:100%">'+engrave(gname,'#D9B76A','#1A0F0B')+'</span>';
+    var nmTxt=P?P.name:(cp.querySelector('h1')||{}).textContent||'';
+    var nm=dv(fr,'left:12%;right:12%;top:calc('+(ph?30:36)+'% + '+(ez/2+(ph?16:26))+'px);text-align:center;font:400 '+(ph?22:Math.round(Math.min(40,r.width*.034)))+'px/1.1 var(--gx-disp);letter-spacing:.14em;color:#D9B76A;text-shadow:0 1px 0 rgba(0,0,0,.85),0 -1px 0 rgba(255,232,170,.28)');
+    nm.textContent=nmTxt;nm.style.left=(cxp-38)+'%';nm.style.right=(100-cxp-38)+'%';
+    var cnTxt=cn?cn.textContent.trim():'';
+    var sub=dv(fr,'left:'+(cxp-38)+'%;right:'+(100-cxp-38)+'%;top:calc('+(ph?30:36)+'% + '+(ez/2+(ph?48:76))+'px);text-align:center;font:400 '+(ph?10:12)+'px/1.5 var(--gx-disp);letter-spacing:'+(ph?'.22em':'.32em')+';color:rgba(217,183,106,.7);text-transform:uppercase');
+    sub.textContent=ph?(cnTxt||'Архив Камарильи'):(cnTxt?'Архив Камарильи · '+cnTxt:'Архив Камарильи');
+    var sheen=dv(fr,'inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 38%,rgba(255,226,170,.13) 47%,rgba(255,240,210,.18) 50%,rgba(255,226,170,.13) 53%,transparent 62%) 0 0/300% 100% no-repeat;background-position:120% 0');
+    /* ремень с сургучной печатью у переднего обреза */
+    var stX=ph?'right:7%':'right:9%',st=dv(fr,stX+';top:-3%;bottom:-3%;width:'+(ph?30:44)+'px;tex:leather;background:linear-gradient(90deg,#1A0907,#3A1612 30%,#2A0F0C 70%,#120605);box-shadow:-4px 0 10px rgba(0,0,0,.55),4px 0 8px rgba(0,0,0,.4)');
+    dv(st,'left:4px;right:4px;top:0;bottom:0;border-left:1px dashed rgba(217,183,106,.45);border-right:1px dashed rgba(217,183,106,.45)');
+    var sz=ph?54:74,seal=dv(fr,stX.replace(/(\d+)%/,function(_,n){return 'calc('+n+'% + '+((ph?30:44)/2-sz/2)+'px)';})+';top:50%;width:'+sz+'px;height:'+sz+'px;margin-top:'+(-sz/2)+'px');
+    var JAG='polygon(50% 0,63% 4%,74% 2%,82% 11%,95% 16%,96% 30%,100% 42%,95% 55%,99% 68%,90% 78%,84% 92%,70% 95%,58% 100%,46% 96%,33% 99%,24% 90%,10% 85%,7% 72%,0 60%,4% 47%,1% 34%,9% 22%,15% 9%,29% 7%,38% 1%)';
+    var halves=[0,1].map(function(k){var h=dv(seal,'inset:0;clip-path:inset(0 '+(k?0:50)+'% 0 '+(k?50:0)+'%)');
+      dv(h,'inset:0;clip-path:'+JAG+';background:radial-gradient(circle at 50% 50%,transparent 33%,rgba(0,0,0,.28) 34%,transparent 38%),radial-gradient(circle at 36% 30%,#D24A44,#9A1A1E 52%,#5E0A0D);box-shadow:inset 0 -3px 6px rgba(0,0,0,.35)');
+      dv(h,'left:30%;top:30%;width:40%;height:40%;background:linear-gradient(135deg,#7A0E12,#4A0608);-webkit-mask:var(--gx-star) center/contain no-repeat;mask:var(--gx-star) center/contain no-repeat;opacity:.85');
+      return h;});
+    var crack=dv(seal,'left:47%;top:-4%;width:8%;height:108%;background:#2A0405;clip-path:polygon(40% 0,70% 14%,30% 30%,75% 46%,25% 62%,70% 78%,35% 100%,55% 100%,90% 78%,45% 62%,95% 46%,50% 30%,90% 14%,60% 0);opacity:0');
+    /* тёплый свет свечи на переплёте; уходит до того, как ляжет копия */
+    var glow=dv(wr,'inset:-8%;pointer-events:none;background:radial-gradient(42% 38% at 34% 30%,rgba(255,196,120,.18),transparent 72%)');
+    micro(glow,[{transform:'translate(0,0)'},{transform:'translate(1.5%,1%)'}],4200,0,{dir:'alternate'});
+    if(em.firstChild)micro(em.firstChild,[{transform:'scale(1)'},{transform:'scale(1.018)'}],2600,1300*TSc,{dir:'alternate'});
+    /* сборка: переплёт ложится, знак прорисовывается, проявляются имя и номер, по золоту проходит блик */
+    A(cv,[{transform:'translateY(-18px) scale(1.035)',opacity:0},{transform:'translateY(3px) scale(1)',opacity:1,offset:.75},{transform:'none',opacity:1}],0,300,'cubic-bezier(.3,.7,.3,1)');
+    lv.forEach(function(l){A(l,[{opacity:0},{opacity:1}],60,200,'linear');});
+    A(f1,[{opacity:0,transform:'scale(.985)'},{opacity:1,transform:'none'}],120,380,'ease-out');A(f2,[{opacity:0},{opacity:1}],220,380,'ease-out');
+    stars.forEach(function(s,k){A(s,[{opacity:0,transform:'scale(.2) rotate(-90deg)'},{opacity:1,transform:'none'}],260+k*70,320,'cubic-bezier(.3,.7,.3,1)');});
+    A(nm,[{opacity:1,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],520,420,'cubic-bezier(.5,0,.5,1)');
+    A(sub,[{opacity:0,letterSpacing:'.5em'},{opacity:1,letterSpacing:ph?'.22em':'.32em'}],760,360,'ease-out');
+    A(sheen,[{backgroundPosition:'120% 0'},{backgroundPosition:'-20% 0'}],700,700,'cubic-bezier(.45,0,.3,1)');
+    A(glow,[{opacity:0},{opacity:1,offset:.3},{opacity:1,offset:.7},{opacity:0}],0,1400,'ease');
+    /* печать трескается, половинки и ремень соскальзывают */
+    A(crack,[{opacity:0,transform:'scaleY(.2)'},{opacity:1,transform:'scaleY(1)'}],820,140,'ease-out');
+    A(halves[0],[{transform:'none',opacity:1},{transform:'translate(-4px,2px) rotate(-6deg)',opacity:1,offset:.25},{transform:'translate(-16px,'+(H*.5).toFixed(0)+'px) rotate(-38deg)',opacity:0}],960,520,'cubic-bezier(.5,0,.75,.4)');
+    A(halves[1],[{transform:'none',opacity:1},{transform:'translate(5px,1px) rotate(7deg)',opacity:1,offset:.25},{transform:'translate(20px,'+(H*.55).toFixed(0)+'px) rotate(44deg)',opacity:0}],980,540,'cubic-bezier(.5,0,.75,.4)');
+    A(crack,[{opacity:1},{opacity:0}],1000,80,'linear');
+    A(st,[{transform:'none',opacity:1},{transform:'translateX(14px) rotate(1.5deg)',opacity:1,offset:.4},{transform:'translateX('+(ph?60:110)+'px) rotate(5deg)',opacity:0}],1000,420,'cubic-bezier(.4,0,.6,1)');
+    /* обложка и два листа переворачиваются на петле у корешка */
+    var turn=function(el,dl,du){A(el,[{transform:'rotateY(0deg)',opacity:1},{transform:'rotateY(-14deg)',opacity:1,offset:.16},{transform:'rotateY(-118deg)',opacity:1,offset:.66},{transform:'rotateY(-172deg)',opacity:0}],dl,du,'cubic-bezier(.45,0,.3,1)');};
+    turn(cv,1160,700);A(fr,[{filter:'brightness(1)'},{filter:'brightness(1.12)',offset:.2},{filter:'brightness(.45)'}],1160,520,'ease-in');
+    turn(lv[1],1420,560);turn(lv[0],1560,560);
+    /* страница дела: портрет падает под скрепку, имя пишется чернилами, штамп ставится с отдачей */
+    lift.forEach(function(e,k){A(e,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],1720+k*50,320,'ease-out');});
+    if(por){var pt=gxTf(por);A(por,[{opacity:0,transform:'translateY(-44px) rotate(5deg) '+pt},{opacity:1,transform:'translateY(4px) '+pt,offset:.72},{opacity:1,transform:pt||'none'}],1760,380,'cubic-bezier(.3,.7,.3,1)');}
+    if(h1)A(h1,[{opacity:1,clipPath:'inset(-10% 100% -10% 0)'},{opacity:1,clipPath:'inset(-10% 0 -10% 0)'}],1900,460,'cubic-bezier(.55,0,.45,1)');
+    if(cn){var ct=gxTf(cn);A(cn,[{opacity:0,transform:'scale(2.3) '+ct},{opacity:1,transform:'scale(.93) '+ct,offset:.7},{opacity:1,transform:ct||'none'}],2200,240,'cubic-bezier(.5,0,.6,1)');
+      A(clip,[{transform:'none'},{transform:'translateY(2px)',offset:.4},{transform:'none'}],2340,160,'ease-out');}
+    rs.forEach(function(e,q){A(e,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],1700+q*70,360,'ease-out');});
+    /* раскрытая книга опускается со сцены на своё место на странице */
+    A(wr,[{transform:STG},{transform:'none'}],2400,460,'cubic-bezier(.55,0,.25,1)');
+    /* фон уходит, копия растворяется в настоящей книге без шва */
+    outA.push([bg,[{opacity:1},{opacity:0}],700,'ease-out'],[wr,[{opacity:1},{opacity:1,offset:.55},{opacity:0}],760,'ease']);
+  }
+  var go=function(){fn();var n=0;(function wait(){var book=document.querySelector('#app .gx-book');
+    if(!book&&n++<16){setTimeout(wait,40);return;}
+    if(!book){outA.push([bg,[{opacity:1},{opacity:0}],600,'ease-out']);return;}
+    try{build(book);}catch(e){outA.push([bg,[{opacity:1},{opacity:0}],600,'ease-out']);}})();};
+  return seq(inA,go,outA);};
 
 /* ── v2.32: глубина цвета. Гравюры с тональным переходом чернил, объёмом, перекрёстной штриховкой и бликом;
    у сцен цветной свет, плывущая дымка и виньетка; у фактур цветные разводы; частицы с глубиной и сменой цвета ── */
@@ -1249,7 +1356,7 @@ var WGRADE={ash:['250,120,40','150,24,30'],curtain:['255,60,120','120,50,220'],i
   dots:['60,170,150','70,70,160'],page:['240,160,70','110,40,90'],blood:['220,30,40','60,20,90'],flag:['250,120,40','60,70,130'],leaves:['230,180,90','60,110,90'],
   smoke:['220,120,100','80,96,130'],candles:['250,170,70','40,100,110'],ice:['150,200,240','250,140,60']};
 var WAMB={banner:['240,200,110','120,40,70'],brush:['224,150,60','40,120,110'],ribbons:['200,255,235','110,160,140'],subway:['240,170,70','60,110,200']};
-Object.keys(WIPES).forEach(function(k){if(k==='folder'||k==='fade')return;var f=WIPES[k],P=WGRADE[k]||WAMB[k]||['230,200,150','90,90,140'];WIPES[k]=function(W,fn,pt){var s=f(W,fn,pt);
+Object.keys(WIPES).forEach(function(k){if(k==='folder'||k==='journal'||k==='fade')return;var f=WIPES[k],P=WGRADE[k]||WAMB[k]||['230,200,150','90,90,140'];WIPES[k]=function(W,fn,pt){var s=f(W,fn,pt);
   try{var C=dv(W,'inset:0;pointer-events:none;opacity:0;z-index:6'),va=k==='ribbons'?.1:.34;
     var G=dv(C,'inset:-4%;background:radial-gradient(circle at 6% 10%,rgba('+P[0]+',.17) 0,rgba('+P[0]+',0) 62vmax),radial-gradient(circle at 94% 92%,rgba('+P[1]+',.2) 0,rgba('+P[1]+',0) 66vmax),radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 54%,rgba(0,0,0,'+va+'))');
     /* свет дышит и чуть плывёт */
@@ -1336,6 +1443,7 @@ function wipeKind(href){
   var to=routeKey(href),kt=kindOf(href),kf=kindOf();
   if(running.length&&Date.now()-lastNav<700)return null;
   if(kt==='home'&&kf!=='home')return 'ash';
+  if(kt==='note'&&(kf==='home'||kf==='list')&&ROOT.getAttribute('data-ui')==='grim'&&/^person\//.test(normH(href)))return 'journal';
   if(kt==='note'&&(kf==='home'||kf==='list')&&to&&WIPE_OF[to]){var ov=OVR[normH(href)];return ov&&ov.wp?ov.wp:WIPE_OF[to];}
   return null;}
 function div(W,st){var d=document.createElement('div');d.style.cssText='position:absolute;'+st;W.appendChild(d);return d;}
@@ -1393,5 +1501,5 @@ function init(){
   decorate();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-window.RD_TEST={TH:TH,applyTheme:applyTheme,decorate:decorate,wipeTo:wipeTo,WIPES:WIPES,glyph:glyph,GART:GART};
+window.RD_TEST={engrave:function(){return engrave.apply(null,arguments);},TH:TH,applyTheme:applyTheme,decorate:decorate,wipeTo:wipeTo,WIPES:WIPES,glyph:glyph,GART:GART};
 })();
