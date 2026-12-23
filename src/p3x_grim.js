@@ -3,7 +3,9 @@
    журнал — арки и рамки с искрами, раскрытая книга на пергаменте, ящик каталога
    с вкладками и полкой записей. Текст страниц не меняет: только оборачивает
    готовые узлы в контейнеры и добавляет интерфейс (рамки, вкладки, полку).
-   Переключатель «Журнал / Прежний» в шапке; выбор помнится в localStorage. */
+   v2.41: единственное оформление сайта. Переключатель «Журнал / Прежний» убран
+   по решению рассказчика (23 декабря 2026): везде только «Журнал»; старый
+   выбор «прежний» в localStorage стирается при загрузке. */
 (function(){
 var ROOT=document.documentElement,KEY='kn-ui';
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
@@ -333,21 +335,12 @@ function apply(){
   }catch(e){try{console.warn('Журнал: '+e.message);}catch(_){}}
   setTimeout(function(){busy=false;},0);
 }
-function toggle(){
-  var nw=on()?'old':'grim';ROOT.setAttribute('data-ui',nw);ls(KEY,nw);label();
-  try{if(window.RD_TEST&&RD_TEST.decorate)RD_TEST.decorate();}catch(e){}
-  try{if(typeof route==='function')route();}catch(e){}
-}
-var btn;function label(){if(btn){btn.textContent=on()?'Вид: журнал':'Вид: прежний';btn.setAttribute('aria-pressed',on()?'true':'false');}}
-ROOT.setAttribute('data-ui',ls(KEY)==='old'?'old':'grim');
+ROOT.setAttribute('data-ui','grim');try{localStorage.removeItem(KEY);}catch(e){}
 function init(){
   try{if(window.RD_TEST&&RD_TEST.GART&&!art.ok){Object.assign(RD_TEST.GART,GX_ICONS);art.ok=1;}}catch(e){}
   try{if(window.RD_TEST&&RD_TEST.decorate)RD_TEST.decorate();}catch(e){}
   try{var l=document.createElement('link');l.rel='stylesheet';
     l.href='https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap';document.head.appendChild(l);}catch(e){}
-  var bar=document.querySelector('header.bar');
-  if(bar){btn=el('button','gx-toggle');btn.type='button';btn.title='Сравнить с прежним оформлением';btn.addEventListener('click',toggle);
-    bar.appendChild(btn);label();}
   var app=document.getElementById('app');
   var mt;if(app&&window.MutationObserver){new MutationObserver(function(){if(busy)return;clearTimeout(mt);mt=setTimeout(apply,40);}).observe(app,{childList:true,subtree:true});}
   addEventListener('hashchange',function(){setTimeout(apply,20);});

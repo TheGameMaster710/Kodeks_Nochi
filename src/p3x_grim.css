@@ -15,7 +15,11 @@ html[data-ui="grim"]{
   --serif:'Cormorant Garamond','Cormorant',Georgia,serif;
 }
 html[data-ui="grim"] body{--bg:#0D0C0B;--line:rgba(200,167,94,.2);--acc:#B3262A;--acc-2:#C8A75E;--glow:179,38,42;--acc-ink:#F4EAD6;
-  background:var(--gx-bg) var(--gx-noise);background-size:240px;color:var(--gx-bone)}
+  background:radial-gradient(120% 70% at 50% -12%,rgba(255,176,96,.09),rgba(255,176,96,0) 62%),radial-gradient(150% 110% at 50% 45%,rgba(0,0,0,0) 52%,rgba(0,0,0,.55)),linear-gradient(rgba(9,6,4,.34),rgba(9,6,4,.34)),url("%%OAK%%") 0 0/900px 900px,var(--gx-bg);background-attachment:fixed,fixed,scroll,scroll,scroll;color:var(--gx-bone)}
+/* v2.40: фон — тёмный дуб плиткой (grim_assets/oak.jpg); v2.41: плитка заменена на сгенерированную рассказчиком (пять досок, 1080 px, показ 900 px); тёплый свет сверху медленно дышит */
+html[data-ui="grim"] body::before{content:'';position:fixed;inset:-6%;z-index:-1;pointer-events:none;background:radial-gradient(60% 45% at 30% 8%,rgba(255,170,90,.07),rgba(255,170,90,0) 70%),radial-gradient(55% 45% at 78% 96%,rgba(120,70,150,.06),rgba(120,70,150,0) 70%);animation:gxOakLight 9s ease-in-out infinite alternate}
+@keyframes gxOakLight{from{opacity:.75;transform:translate3d(0,0,0)}to{opacity:1;transform:translate3d(1.2%,-.8%,0)}}
+@media (prefers-reduced-motion:reduce){html[data-ui="grim"] body::before{animation:none}}
 html[data-ui="grim"] #rdDeco,html[data-ui="grim"] #rdFx,html[data-ui="grim"] #bgfx,html[data-ui="grim"] .fx{display:none!important}
 html[data-ui="grim"] .vig{display:none!important}
 html[data-ui="grim"] a.wiki{font-family:inherit;font-size:inherit;background:none;border:0;border-bottom:1px solid rgba(200,167,94,.45);border-radius:0;padding:0;color:#E2C27E;white-space:normal}
@@ -34,11 +38,6 @@ html[data-ui="grim"] .brand::before{content:'';width:12px;height:12px;flex:none;
 html[data-ui="grim"] .brand span{color:#C9363A}
 html[data-ui="grim"] .crumbs a,html[data-ui="grim"] .crumbs{color:var(--gx-dim)}
 html[data-ui="grim"] .srch input{background:rgba(0,0,0,.4);border-color:rgba(200,167,94,.28);border-radius:2px}
-.gx-toggle{display:none}
-html[data-ui] .gx-toggle{display:inline-block;font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:8px 11px;border-radius:2px;
-  background:transparent;color:var(--ink-dim);border:1px solid var(--line);cursor:pointer;white-space:nowrap}
-html[data-ui="grim"] .gx-toggle{color:var(--gx-gold);border-color:rgba(200,167,94,.5)}
-html[data-ui] .gx-toggle:hover{color:var(--ink)}
 
 /* — заголовки разделов: гравированные капители с вензелем — */
 html[data-ui="grim"] .sec-head h2,html[data-ui="grim"] .sec-head h3{font-family:var(--gx-disp);font-weight:400;letter-spacing:.05em;color:var(--gx-bone)}
@@ -318,7 +317,7 @@ html[data-ui="grim"] footer::before{content:'';position:absolute;left:50%;top:14
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M0 198H600'/%3E%3Cpath d='M276 198V72H324V198M280 72L300 8L320 72M286 52H314M291 34H309M295 20H305M300 8V0M296 3H304'/%3E%3Cpath d='M272 72L276 52L280 72M320 72L324 52L328 72'/%3E%3Cpath d='M291 112V94Q300 80 309 94V112ZM300 82V112'/%3E%3Ccircle cx='300' cy='138' r='11'/%3E%3Cpath d='M300 127V149M289 138H311M292 130L308 146M308 130L292 146'/%3E%3Cpath d='M290 198V174Q300 156 310 174V198M300 160V198'/%3E%3Cpath d='M200 198V132L240 112L276 122M400 198V132L360 112L324 122'/%3E%3Cpath d='M196 132L200 110L204 132M396 132L400 110L404 132M236 112L240 96L244 112M356 112L360 96L364 112'/%3E%3Cpath d='M216 178V152Q222 140 228 152V178M248 178V150Q254 138 260 150V178M340 178V150Q346 138 352 150V178M372 178V152Q378 140 384 152V178'/%3E%3Cpath d='M206 128L218 122M212 132L232 122M222 134L246 120M352 120L378 134M368 122L388 132M382 122L394 128'/%3E%3Cpath d='M30 198V158H74V146H112V164H140V198M48 172H56M84 160H92M84 176H92M118 176H126'/%3E%3Cpath d='M468 198V150H500V138H532V158H574V198M478 164H486M508 152H516M508 168H516M546 172H554'/%3E%3Ccircle cx='478' cy='54' r='26'/%3E%3Ccircle cx='470' cy='46' r='4'/%3E%3Ccircle cx='487' cy='62' r='6'/%3E%3Ccircle cx='484' cy='42' r='2.5'/%3E%3Cpath d='M412 72Q418 66 424 72Q430 66 436 72M118 64Q123 59 128 64Q133 59 138 64'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 html[data-ui="grim"] footer p{color:#8F816A}
 
-@media print{html[data-ui="grim"] .gx-rail,html[data-ui="grim"] .gx-shelf,html[data-ui="grim"] .gx-tabs,html[data-ui="grim"] .gx-toggle,html[data-ui="grim"] footer::before,html[data-ui="grim"] .gx-arch{display:none!important}
+@media print{html[data-ui="grim"] .gx-rail,html[data-ui="grim"] .gx-shelf,html[data-ui="grim"] .gx-tabs,html[data-ui="grim"] footer::before,html[data-ui="grim"] .gx-arch{display:none!important}
   html[data-ui="grim"] body{background:#fff}.gx-book{box-shadow:none;background:none;padding:0}.gx-left,.gx-right{background:none;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){.gx-tabs button,.gx-sc,.gx-frame{transition:none}}
 html[data-ui="grim"] .gx-right .sec.gx-plate span.wiki{color:#C9BBA0;border-bottom-color:rgba(200,167,94,.35)}

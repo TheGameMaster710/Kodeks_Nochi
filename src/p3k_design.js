@@ -24,8 +24,8 @@ TH_('reading','dark','Cormorant Garamond',{sc:'none',en:'gilt',wp:'leaves'});
 var FAMILY={person:'dossier',player:'dossier',threat:'dossier',lore:'chronicle',item:'vitrine',place:'city',domain:'city',
   clan:'heraldry',sect:'heraldry',merit:'reference',disc:'reference',ritual:'reference',predator:'reference'};
 var ACCENT={'place/eden':'eden','predator/stray-cat':'alley','predator/bagger':'ward','place/library':'reading','item/seymour-painting':'gallery','item/payne-diary':'grimoire','sect/anarchs':'riot'};
-var OVR={'lore/great-fire':{sc:'ashfall',wp:'smoke',en:'burn',fx:'ash'},'merit/ash-child':{sc:'candles',wp:'candles',en:'smoke',fx:'ashlite'},'clan/gangrel':{en:'claw'},'clan/malkavian':{en:'shake'},'merit/fire-brand':{sc:'glowsnow',wp:'ice',en:'freeze',fx:'ash'}};
-var GLYPH={'ash-child':'bowl','sparrow-ring':'sparrow','seymour-painting':'frame','payne-diary':'book',tremere:'tremere',brujah:'brujah',nosferatu:'bat',camarilla:'rose',anarchs:'fist',gangrel:'eagle',malkavian:'ball'};
+var OVR={'lore/great-fire':{sc:'ashfall',wp:'smoke',en:'burn',fx:'ash'},'merit/ash-child':{sc:'candles',wp:'candles',en:'smoke',fx:'ashlite'},'clan/gangrel':{en:'claw'},'clan/malkavian':{en:'shake'},'merit/fire-brand':{sc:'glowsnow',wp:'ice',en:'freeze',fx:'ash'},'lore/jared-execution':{wp:'dawn'}};
+var GLYPH={'jared-execution':'urnrose','ash-child':'bowl','sparrow-ring':'sparrow','seymour-painting':'frame','payne-diary':'book',tremere:'tremere',brujah:'brujah',nosferatu:'bat',camarilla:'rose',anarchs:'fist',gangrel:'eagle',malkavian:'ball'};
 var CREST={tremere:'#9B4DD6',brujah:'#D7263D',nosferatu:'#7E9B5A',camarilla:'#C9A44C',gangrel:'#8C6A3F',malkavian:'#4FB3C8'};
 var TEST_ONLY=false;
 var TEST=[['','Титул','лента сцен'],['cat/people','Списки разделов','каталожный ящик'],['person/heinz','Личности','досье'],
@@ -843,6 +843,100 @@ WIPES.candles=function(W,fn){var Wd=innerWidth,H=innerHeight,D=1250;
   bits.forEach(function(b){outA.push([b,[{opacity:1},{opacity:0,offset:.3},{opacity:0}],900,'linear']);});
   return seq(inA,fn,outA);};
 
+/* ── v2.40: лоршит «Казнь Джареда Трелли» — шторка «Рассвет на крыше» ──
+   Ночное небо и звёзды, вдали гравюра горизонта, снизу поднимается каменный парапет «Эдена» с пинаклями
+   и слепыми стрельчатыми арками, справа водонапорная башня. Над городом прорисовывается урна с чёрной розой,
+   с её крышки тянется струйка пепла. Снизу поднимается заря, последней загорается кромка парапета.
+   Уход: парапет по столбцам осыпается пеплом, ветер уносит его вправо, небо и заря гаснут. */
+GART.urnrose={b:C_(50,9,3.2)+'M41 12 H59 C60 14 62 15 64 16 H36 C38 15 40 14 41 12 Z M35 16 H65 V20 H35 Z'+
+  'M37 20 C30 23 24 30 24 42 C24 56 31 66 40 72 L41 76 H59 L60 72 C69 66 76 56 76 42 C76 30 70 23 63 20 Z'+
+  'M41 76 C41 79 38 81 36 82 H64 C62 81 59 79 59 76 Z M32 82 H68 V87 H32 Z',
+  s:'M55 0 H100 V100 H55 Z M0 70 H100 V100 H0 Z',
+  l:['M36 16 H64','M35 20 H65','M27 29 C40 32.5 60 32.5 73 29','M36 69.5 C44 71.5 56 71.5 64 69.5','M34 84.5 H66','M31 40 C30 46 31 52 34 57','M69 40 C70 46 69 52 66 57','M41 46.0 C40 38.5 46 34.5 51 35.5 C57 36.5 60.5 41.0 59.5 46.5 C58.5 52.0 53.5 54.5 49 54.0 C44 53.5 41.5 50.5 41 46.0','M44.5 44.0 C45.5 40.0 50 38.5 53.5 40.0 C56.5 41.5 57 45.5 55 48.0','M50.5 41.5 C48 41.5 47.5 44.5 49.5 45.5 C51.5 46.5 53.5 44.5 52.5 42.5 C51.5 40.5 48 40.0 46.5 42.5','M42 48.0 C45 51.5 51 52.5 55.5 50.0','M47 36.5 C46 39.0 46 41.5 47.5 43.5','M56 38.0 C55 40.0 55.5 42.5 57.5 44.0','M46 53.0 L44 56.0 L48.5 54.5','M54 53.0 L56 56.0 L51.5 54.5','M50 54.5 C48.5 58.0 51.5 62.0 50 66.5','M49.8 59.0 C46 55.5 41 56.0 39 59.0 C42.5 62.0 46.5 62.0 49.8 59.0','M49.5 59.0 L42 59.0','M50.2 63.5 C54 60.0 59 60.5 61 63.5 C57.5 66.5 53.5 66.5 50.2 63.5','M50.5 63.5 L58 63.5','M49.4 61.5 L47.9 60.7','M50.3 65.2 L51.8 64.5'],
+  d:C_(50,9,1)+'M49 43.5 C49.5 44.8 51 44.8 51.3 43.6 C50.6 44.0 49.7 44.0 49 43.5 Z'};
+HOLD_OF.dawn=600;
+WIPES.dawn=function(W,fn){var Wd=innerWidth,H=innerHeight,NS='http://www.w3.org/2000/svg',D=1500,inA=[],outA=[],ph=TOUCH;
+  var PH=Math.max(150,Math.round(H*.27)),top0=H-PH,cop=Math.round(PH*.3);
+  /* небо: ночь, лёгкий туман, звёзды */
+  var sky=dv(W,'inset:0;tex:grain;background:linear-gradient(180deg,#04050B 0%,#0A0F21 42%,#161632 68%,#2B1528 100%);opacity:0');
+  var fog=dv(W,'left:-15%;top:-10%;width:130%;height:90%;tex:fog;opacity:0;mix-blend-mode:screen');
+  inA.push([sky,[{opacity:0},{opacity:1}],320,'ease-in'],[fog,[{opacity:0,transform:'translate(0,2vh)'},{opacity:.08,transform:'translate(-2vw,-1vh)'}],D,'ease-out']);
+  var stars=[];for(var i=0,n=ph?18:30;i<n;i++){var z=rn(1.2,2.6),st=dv(W,'left:'+rn(2,98).toFixed(1)+'%;top:'+rn(3,55).toFixed(1)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;border-radius:50%;background:#F4EEDC;box-shadow:0 0 '+(z*3).toFixed(0)+'px rgba(220,230,255,.7);opacity:0');
+    stars.push(st);inA.push([st,at([{opacity:0},{opacity:rn(.5,.95)},{opacity:rn(.2,.5)},{opacity:rn(.05,.25)}],rn(60,420),D),D,'ease-in-out']);}
+  /* заря поднимается из-за горизонта: два слоя цвета и тонкая золотая линия */
+  var dawn=dv(W,'left:-15%;right:-15%;top:0;height:'+(H*1.05).toFixed(0)+'px;background:radial-gradient(ellipse 70% 52% at 50% 74%,rgba(255,226,160,.95) 0,rgba(246,160,80,.78) 22%,rgba(196,52,62,.5) 46%,rgba(86,24,70,.18) 66%,rgba(40,16,50,0) 80%);opacity:0');
+  var dawn2=dv(W,'left:-10%;right:-10%;top:'+(H*.1).toFixed(0)+'px;height:'+(H*.9).toFixed(0)+'px;background:radial-gradient(ellipse 85% 40% at 35% 78%,rgba(255,120,90,.38),rgba(255,120,90,0) 70%),radial-gradient(ellipse 70% 36% at 72% 80%,rgba(255,200,120,.3),rgba(255,200,120,0) 70%);opacity:0');
+  inA.push([dawn,at([{opacity:0,transform:'translateY(28vh)'},{opacity:1,transform:'translateY(0)'}],420,D),D,'cubic-bezier(.3,.6,.35,1)'],
+    [dawn2,at([{opacity:0,transform:'translateY(20vh) scaleX(.9)'},{opacity:1,transform:'none'}],600,D),D,'ease-out']);
+  /* горизонт Манхэттена гравюрой, вдали */
+  var sk=dv(W,'left:0;right:0;top:'+(top0-H*.16).toFixed(0)+'px;height:'+(H*.2).toFixed(0)+'px;opacity:0');
+  if(GART.skyline){sk.className='gx';sk.innerHTML=engrave('skyline','#B89A78','#0C0A12');sk.style.setProperty('--gd','260ms');}
+  inA.push([sk,at([{opacity:0},{opacity:.62}],200,900),900,'ease-out']);
+  /* парапет: столбцы с общей фактурой камня, пинакли, слепые стрельчатые арки */
+  var nC=ph?7:11,cw=Wd/nC,pin=[],k;for(k=1;k<nC;k+=2)pin.push(k*cw);
+  function poly(x0,x1){var p=[[x0,PH],[x0,cop]];pin.forEach(function(px){var a=px-13,b=px+13;if(b<x0||a>x1)return;
+      var pts=[[a,cop],[a,cop*.42],[px,0],[b,cop*.42],[b,cop]];pts.forEach(function(q){if(q[0]>=x0&&q[0]<=x1)p.push(q);});});
+    p.push([x1,cop],[x1,PH]);return 'polygon('+p.map(function(q){return (q[0]-x0).toFixed(1)+'px '+q[1].toFixed(1)+'px';}).join(',')+')';}
+  var cols=[];for(k=0;k<nC;k++){var x0=Math.floor(k*cw),x1=Math.ceil((k+1)*cw)+1;
+    var c=dv(W,'left:'+x0+'px;top:'+top0+'px;width:'+(x1-x0)+'px;height:'+PH+'px;overflow:hidden;clip-path:'+poly(x0,x1)+';opacity:0');
+    var inn=dv(c,'left:'+(-x0)+'px;top:0;width:'+Wd+'px;height:'+PH+'px;tex:stone;background:linear-gradient(180deg,#2A2430 0,#17141C '+cop+'px,#110F15 55%,#09080B)');
+    dv(c,'left:0;right:0;top:'+(cop-2)+'px;height:5px;background:linear-gradient(180deg,rgba(255,236,200,.16),rgba(0,0,0,.45))');
+    c._x=x0;cols.push(c);}
+  var arch=document.createElementNS(NS,'svg');arch.setAttribute('width',Wd);arch.setAttribute('height',PH);arch.style.cssText='position:absolute;left:0;top:'+top0+'px;overflow:visible;opacity:0';
+  var aw=cw,ad='',ah='';for(k=0;k<nC;k++){var ax=k*aw+aw*.18,bx=(k+1)*aw-aw*.18,mx=(ax+bx)/2,ya=cop+PH*.3,yb=PH*.94,yt=cop+PH*.1;
+    ad+='M'+ax.toFixed(0)+' '+yb.toFixed(0)+' V'+ya.toFixed(0)+' Q'+ax.toFixed(0)+' '+(yt+6).toFixed(0)+' '+mx.toFixed(0)+' '+yt.toFixed(0)+' Q'+bx.toFixed(0)+' '+(yt+6).toFixed(0)+' '+bx.toFixed(0)+' '+ya.toFixed(0)+' V'+yb.toFixed(0)+' ';
+    ah+='M'+(ax+5).toFixed(0)+' '+yb.toFixed(0)+' V'+(ya+3).toFixed(0)+' Q'+(ax+5).toFixed(0)+' '+(yt+12).toFixed(0)+' '+mx.toFixed(0)+' '+(yt+7).toFixed(0)+' M'+mx.toFixed(0)+' '+(yt+16).toFixed(0)+' V'+yb.toFixed(0)+' ';}
+  arch.innerHTML='<path d="'+ad+'" fill="rgba(0,0,0,.28)" stroke="rgba(214,176,128,.32)" stroke-width="1.4" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>'+
+    '<path d="'+ah+'" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="1.2" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>'+
+    '<path d="M0 '+cop+' H'+Wd+'" stroke="rgba(214,176,128,.3)" stroke-width="1"/>';
+  W.appendChild(arch);var apaths=[].slice.call(arch.querySelectorAll('path'),0,2);
+  /* водонапорная башня на опорах, гравюрой */
+  var tw=document.createElementNS(NS,'svg'),TH=Math.min(H*.3,240),TWd=TH*.62,tx=Wd*(ph?.72:.8);
+  tw.setAttribute('viewBox','0 0 62 100');tw.setAttribute('width',TWd.toFixed(0));tw.setAttribute('height',TH.toFixed(0));
+  tw.style.cssText='position:absolute;left:'+(tx-TWd/2).toFixed(0)+'px;top:'+(top0+cop-TH+2).toFixed(0)+'px;overflow:visible;opacity:0';
+  var tb='M31 2 L52 20 H10 Z M12 20 H50 V60 H12 Z',tl='M14 60 L8 99 M48 60 L54 99 M24 60 L22 99 M38 60 L40 99 M10 78 H52 M12 70 L50 88 M50 70 L12 88',
+      hoops='M12 28 H50 M12 37 H50 M12 46 H50 M12 55 H50',planks='M19 20 V60 M26 20 V60 M33 20 V60 M40 20 V60 M46 20 V60';
+  tw.innerHTML='<defs><pattern id="twH" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="2.4" stroke="#B9946A" stroke-width=".6"/></pattern>'+
+    '<clipPath id="twC"><path d="'+tb+'"/></clipPath><linearGradient id="twI" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7C893"/><stop offset=".5" stop-color="#B78E5E"/><stop offset="1" stop-color="#6E4A5A"/></linearGradient></defs>'+
+    '<path d="'+tb+'" fill="#0D0B10"/><g clip-path="url(#twC)"><path d="M34 0 H62 V100 H34 Z" fill="url(#twH)" opacity=".7"/></g>'+
+    '<path d="'+planks+'" stroke="rgba(185,148,106,.35)" stroke-width=".6" fill="none"/>'+
+    ['M'+tb.slice(1),hoops,tl].map(function(d,i){return '<path class="twl" d="'+d+'" fill="none" stroke="url(#twI)" stroke-width="'+(i===2?1.6:1.2)+'" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>';}).join('');
+  W.appendChild(tw);var twl=[].slice.call(tw.querySelectorAll('.twl'));
+  cols.forEach(function(c,i){inA.push([c,at([{opacity:0,transform:'translateY('+(PH*.55).toFixed(0)+'px)'},{opacity:1,transform:'none'}],200+i*28,1050),1050,'cubic-bezier(.2,.7,.3,1)']);});
+  inA.push([arch,at([{opacity:0,transform:'translateY('+(PH*.55).toFixed(0)+'px)'},{opacity:1,transform:'none'}],260,1050),1050,'cubic-bezier(.2,.7,.3,1)']);
+  apaths.forEach(function(p,i){inA.push([p,at([{strokeDashoffset:1},{strokeDashoffset:0}],760+i*160,D),D,'ease-out']);});
+  inA.push([tw,at([{opacity:0},{opacity:1}],640,1000),1000,'ease-out']);
+  twl.forEach(function(p,i){inA.push([p,at([{strokeDashoffset:1},{strokeDashoffset:0}],700+i*140,D),D,'ease-out']);});
+  /* последний луч: золотая кромка по верху парапета загорается вместе с зарёй */
+  var edge=dv(W,'left:0;right:0;top:'+(top0+cop-3)+'px;height:6px;background:linear-gradient(90deg,rgba(255,214,150,0),rgba(255,214,150,.9) 30%,rgba(255,180,110,.75) 70%,rgba(255,180,110,0));box-shadow:0 0 18px 4px rgba(255,170,90,.35);transform-origin:0 50%;opacity:0');
+  inA.push([edge,at([{opacity:0,transform:'scaleX(0)'},{opacity:1,transform:'scaleX(1)'}],1080,D),D,'cubic-bezier(.4,0,.2,1)']);
+  /* знак: урна с чёрной розой, над ней струйка пепла */
+  var GZ=ph?150:190,gy=Math.max(GZ*.62,(top0-H*.06)*.55);
+  var g=glyph(W,W.dataset.glyph||'urnrose','#D6B06A','#120B0D',GZ);g.style.top=gy.toFixed(0)+'px';g.style.setProperty('--gd','320ms');
+  inA.push([g,at([{opacity:0,transform:'translateY(14px) scale(.94)'},{opacity:1,transform:'none'}],240,900),900,'cubic-bezier(.2,.7,.3,1)']);
+  var wy=gy-GZ*.5+GZ*.06,wisp=[];for(i=0;i<3;i++){var ws=dv(W,'left:'+(Wd/2-4+(i-1)*4).toFixed(0)+'px;top:'+(wy-54+i*6).toFixed(0)+'px;width:'+(7-i)+'px;height:'+(56-i*8)+'px;border-radius:50%;background:linear-gradient(0deg,rgba(170,160,150,.5),rgba(170,160,150,0));filter:blur(2.5px);transform-origin:50% 100%;opacity:0');
+    wisp.push(ws);inA.push([ws,at([{opacity:0,transform:'scaleY(.2)'},{opacity:.7-i*.15,transform:'scaleY(1) skewX('+(i-1)*14+'deg)'}],1150+i*120,D),D,'ease-out']);}
+  inA=inA.concat(motes(W,ph?10:16,D,[0,H*.15,Wd,top0],'rgba(196,186,176,.7)'));
+  /* микродвижения на паузе: звёзды мерцают, заря дышит, пепел над урной качается */
+  stars.forEach(function(s){micro(s,[{opacity:.15},{opacity:.6}],rn(900,1800),D*TSc,{dir:'alternate'});});
+  micro(dawn,[{transform:'none'},{transform:'translateY(-6px) scale(1.01)'}],2400,D*TSc,{dir:'alternate'});
+  wisp.forEach(function(w,i){micro(w,[{transform:'scaleY(1) skewX(-5deg) translateX(0)'},{transform:'scaleY(1.12) skewX(6deg) translateX(3px)'}],1500+i*300,D*TSc,{dir:'alternate'});});
+  /* уход: столбцы парапета осыпаются пеплом слева направо, ветер уносит хлопья вправо */
+  var D2=1150;
+  outA.push([g,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-8px) scale(1.02)'}],520,'ease-in-out']);
+  wisp.forEach(function(w){outA.push([w,[{opacity:.7},{opacity:0,transform:'translate(60px,-30px) scaleY(1.4)'}],600,'ease-out']);});
+  cols.forEach(function(c,i){var dl=120+i*(520/nC);outA.push([c,at([{opacity:1,transform:'none'},{opacity:1,transform:'translate(2px,3px) rotate(.4deg)',offset:.2},{opacity:.6,transform:'translate('+rn(60,110).toFixed(0)+'px,'+rn(-30,4).toFixed(0)+'px) rotate('+rn(2,6).toFixed(0)+'deg) scale(.93)',offset:.55},{opacity:0,transform:'translate('+rn(140,240).toFixed(0)+'px,'+rn(-60,10).toFixed(0)+'px) rotate('+rn(4,12).toFixed(0)+'deg) scale(.82)'}],dl,D2*.75),D2*.75,'cubic-bezier(.5,0,.75,.6)']);});
+  outA.push([arch,[{opacity:1},{opacity:0,offset:.45},{opacity:0}],D2,'ease-in'],[edge,[{opacity:1},{opacity:0}],420,'ease-out'],
+    [tw,at([{opacity:1,transform:'none'},{opacity:0,transform:'translate(160px,-24px) rotate(7deg) scale(.88)'}],440,D2*.7),D2*.7,'cubic-bezier(.5,0,.75,.6)'],
+    [sk,[{opacity:.62},{opacity:0}],700,'ease-out'],[fog,[{opacity:.08},{opacity:0}],600,'linear'],
+    [dawn,at([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-6vh)'}],420,D2),D2,'ease-in-out'],[dawn2,at([{opacity:1},{opacity:0}],380,D2),D2,'ease-in-out'],
+    [sky,at([{opacity:1},{opacity:1,offset:.25},{opacity:0}],720,D2),D2,'ease-in-out']);
+  stars.forEach(function(s){outA.push([s,[{opacity:.3},{opacity:0}],300,'linear']);});
+  /* хлопья пепла: три тона, светлый блик, сносит ветром вправо и вверх */
+  for(i=0;i<(ph?34:60);i++){var fx=rn(0,Wd),fy=top0+rn(0,PH*.7),z2=rn(3,7),tone=['#8E857C','#6E6A6A','#B8AEA2'][i%3],t0=Math.min(.85,fx/Wd*.6+rn(0,.2));
+    var fl=dv(W,'left:'+fx.toFixed(0)+'px;top:'+fy.toFixed(0)+'px;width:'+z2.toFixed(1)+'px;height:'+(z2*.55).toFixed(1)+'px;border-radius:50%;background:radial-gradient(ellipse at 35% 35%,rgba(230,214,190,.7),'+tone+' 55%);opacity:0');
+    outA.push([fl,[{opacity:0,transform:'none'},{opacity:0,transform:'none',offset:t0},{opacity:.95,offset:Math.min(.95,t0+.06)},{opacity:0,transform:'translate('+rn(180,420).toFixed(0)+'px,'+rn(-200,-30).toFixed(0)+'px) rotate('+rn(90,360).toFixed(0)+'deg)'}],D2,'ease-out']);}
+  return seq(inA,fn,outA);};
 /* ── Фоны, заголовки, частицы (v2.24): стандарт качества шторок ── */
 GART.urn={b:'M38 10 H62 V16 H38 Z'+C_(50,7,3)+'M40 16 C40 22 30 26 28 38 C26 54 34 66 42 72 L40 80 H60 L58 72 C66 66 74 54 72 38 C70 26 60 22 60 16 Z M34 80 H66 V86 H34 Z M30 86 H70 V92 H30 Z',
   s:'M50 0 H100 V100 H50 Z M0 84 H100 V100 H0 Z',
@@ -1354,8 +1448,80 @@ var artScene1=artScene;artScene=function(nw){GX_LITE=true;try{artScene1(nw);}fin
 /* шторки: цветной свет с двух сторон и виньетка поверх сцены; эталоны, метро и папка дела не трогаются */
 var WGRADE={ash:['250,120,40','150,24,30'],curtain:['255,60,120','120,50,220'],ink:['40,60,120','150,90,40'],vitrine:['240,190,110','110,30,130'],
   dots:['60,170,150','70,70,160'],page:['240,160,70','110,40,90'],blood:['220,30,40','60,20,90'],flag:['250,120,40','60,70,130'],leaves:['230,180,90','60,110,90'],
-  smoke:['220,120,100','80,96,130'],candles:['250,170,70','40,100,110'],ice:['150,200,240','250,140,60']};
+  smoke:['220,120,100','80,96,130'],candles:['250,170,70','40,100,110'],ice:['150,200,240','250,140,60'],dawn:['255,176,100','90,60,150']};
 var WAMB={banner:['240,200,110','120,40,70'],brush:['224,150,60','40,120,110'],ribbons:['200,255,235','110,160,140'],subway:['240,170,70','60,110,200']};
+/* v2.41 — тип хищника «Кровавая пиявка»: знак-пиявка кольцом вокруг капли, гравюра настольной лампы,
+   шторка «Узы» (две нити крови с краёв сплетаются в узел вокруг знака; уход — узел распускается, нити втягиваются в него),
+   сцена «Свет лампы» и заголовок, проступающий кровью (en:'bleed'). Сказано рассказчиком 4 декабря 2026 года. */
+GART.leech={b:'M61.5 17.5 L64.0 19.1 L66.4 20.8 L68.6 22.6 L70.6 24.5 L72.5 26.5 L74.3 28.6 L75.9 30.7 L77.4 32.9 L78.7 35.2 L79.9 37.6 L80.9 40.0 L81.7 42.5 L82.3 45.0 L82.8 47.6 L83.0 50.2 L83.1 52.7 L83.0 55.3 L82.8 57.9 L82.5 60.5 L82.0 63.1 L81.3 65.6 L80.5 68.1 L79.5 70.6 L78.3 73.1 L76.9 75.4 L75.3 77.7 L73.5 79.8 L71.4 81.7 L69.2 83.4 L66.8 84.9 L64.3 86.2 L61.7 87.2 L59.0 87.9 L56.2 88.4 L53.4 88.6 L50.6 88.5 L47.9 88.3 L45.1 87.9 L42.5 87.2 L39.9 86.4 L37.3 85.5 L34.8 84.4 L32.4 83.1 L30.0 81.8 L27.7 80.2 L25.6 78.6 L23.5 76.7 L21.5 74.7 L19.7 72.6 L18.1 70.2 L16.7 67.8 L15.6 65.2 L14.7 62.4 L14.1 59.7 L13.7 56.8 L13.7 54.0 L13.9 51.2 L14.4 48.4 L15.2 45.7 L16.2 43.1 L17.4 40.6 L18.7 38.2 L20.2 36.0 L21.8 33.8 L23.6 31.8 L25.4 30.0 L27.4 28.2 L29.4 26.6 L31.6 25.1 L33.8 23.7 L36.1 22.6 L38.6 21.6 A4.0 4.0 0 0 1 41.3 29.0 L39.6 30.2 L38.1 31.4 L36.6 32.7 L35.3 34.1 L34.0 35.5 L32.8 36.9 L31.7 38.4 L30.7 39.8 L29.7 41.4 L28.8 43.0 L27.9 44.6 L27.2 46.3 L26.6 48.1 L26.2 49.9 L25.9 51.8 L25.8 53.7 L25.9 55.5 L26.2 57.4 L26.6 59.2 L27.3 61.0 L28.2 62.7 L29.2 64.3 L30.3 65.7 L31.6 67.1 L32.9 68.3 L34.3 69.4 L35.7 70.5 L37.2 71.4 L38.7 72.3 L40.3 73.1 L41.8 73.9 L43.5 74.5 L45.1 75.2 L46.8 75.7 L48.6 76.1 L50.4 76.4 L52.3 76.6 L54.1 76.6 L56.0 76.5 L57.9 76.1 L59.8 75.6 L61.5 74.9 L63.2 73.9 L64.8 72.8 L66.3 71.6 L67.6 70.2 L68.8 68.7 L69.8 67.1 L70.7 65.4 L71.5 63.7 L72.2 61.9 L72.8 60.2 L73.3 58.4 L73.7 56.5 L74.1 54.7 L74.3 52.8 L74.5 50.9 L74.6 48.9 L74.5 47.0 L74.3 45.0 L73.9 42.9 L73.3 41.0 L72.7 39.0 L71.8 37.0 L70.9 35.0 L69.8 33.0 L68.6 31.1 L67.2 29.2 L65.7 27.3 L64.0 25.5 L62.1 23.7 L60.1 21.9 A2.3 2.3 0 0 1 61.5 17.5 Z M38.2 23.7 a5.8 5.8 0 1 0 11.6 0 a5.8 5.8 0 1 0 -11.6 0 Z M57.5 19.3 a1.9 1.9 0 1 0 3.8 0 a1.9 1.9 0 1 0 -3.8 0 Z',s:'M50 0 H100 V100 H50 Z M0 72 H100 V100 H0 Z',hs:2.4,
+  l:['M69.9 26.9 L72.5 30.2 L74.8 33.6 L76.7 37.2 L78.2 40.8 L79.2 44.6 L79.7 48.4 L79.8 52.3 L79.5 56.1 L79.0 59.8 L78.1 63.5 L76.8 67.2 L75.1 70.7 L72.9 74.1 L70.3 77.1 L67.2 79.7 L63.7 81.7 L59.9 83.1 L55.9 83.9 L51.9 84.0 L47.9 83.6 L44.1 82.8 L40.4 81.6 L36.9 80.1 L33.5 78.3 L30.3 76.2 L27.2 73.7 L24.5 70.8 L22.1 67.6 L20.2 64.0 L18.9 60.1 L18.3 56.1 L18.4 52.0 L19.1 48.1 L20.4 44.3 L22.1 40.7 L24.2 37.5 L26.6 34.5 L29.2 31.7 L32.0 29.1 L35.1 26.9','M66.3 26.9 Q68.1 25.5 68.6 23.2 M70.8 32.9 Q73.1 31.7 74.4 29.5 M73.8 39.3 Q76.6 38.4 78.7 36.4 M75.5 45.7 Q78.6 45.5 81.5 44.0 M75.6 52.1 Q79.0 52.6 82.4 51.9 M74.7 58.2 Q78.1 59.6 81.8 59.8 M72.9 64.1 Q76.1 66.5 79.9 67.6 M69.9 69.7 Q72.6 72.8 76.2 75.0 M65.5 74.3 Q67.4 78.2 70.5 81.3 M59.8 77.3 Q60.8 81.7 63.2 85.6 M53.6 78.3 Q53.5 83.0 54.9 87.5 M47.4 77.6 Q46.3 82.3 46.4 87.1 M41.7 75.7 Q39.5 80.0 38.4 84.8 M36.5 73.0 Q33.2 76.7 31.0 81.2 M31.6 69.5 Q27.5 72.3 24.3 76.1 M27.5 64.9 Q22.9 66.6 18.9 69.5 M24.8 59.3 Q20.0 59.8 15.5 61.6 M24.1 53.0 Q19.4 52.3 14.7 53.0 M25.3 46.8 Q21.1 45.1 16.5 44.7 M27.9 41.3 Q24.5 38.7 20.4 37.3 M31.5 36.3 Q29.0 33.2 25.6 31.0 M35.7 31.8 Q34.3 28.5 31.7 25.9','M63.5 24.0 Q65.0 22.6 65.2 20.4 M68.7 29.9 Q70.8 28.5 71.7 26.2 M72.5 36.1 Q75.0 35.0 76.7 32.9 M74.9 42.4 Q77.8 41.9 80.3 40.1 M75.7 48.9 Q79.0 49.1 82.1 47.9 M75.3 55.2 Q78.7 56.2 82.3 55.8 M73.9 61.2 Q77.3 63.1 81.0 63.7 M71.5 67.0 Q74.5 69.7 78.3 71.4 M67.8 72.1 Q70.2 75.7 73.6 78.3 M62.8 76.0 Q64.3 80.2 67.0 83.7 M56.7 78.0 Q57.2 82.6 59.1 86.9 M50.4 78.1 Q49.8 82.9 50.6 87.6 M44.5 76.8 Q42.8 81.3 42.3 86.2 M39.1 74.5 Q36.3 78.5 34.6 83.2 M34.0 71.4 Q30.3 74.7 27.5 78.8 M29.5 67.4 Q25.0 69.6 21.4 73.0 M26.0 62.2 Q21.2 63.3 16.9 65.7 M24.2 56.2 Q19.4 56.1 14.7 57.3 M24.5 49.9 Q20.0 48.6 15.3 48.7 M26.5 44.0 Q22.6 41.8 18.3 40.8 M29.6 38.7 Q26.6 35.8 22.8 34.0 M33.5 34.0 Q31.5 30.7 28.5 28.3 M38.2 29.8 Q37.3 26.5 35.1 23.8','M41.4 55 C41.4 47.2 48.4 42 50 36'],
+  d:'M58.5 19.3 a0.9 0.9 0 1 0 1.8 0 a0.9 0.9 0 1 0 -1.8 0 ZM41.8 23.7 a2.2 2.2 0 1 0 4.4 0 a2.2 2.2 0 1 0 -4.4 0 ZM75.3 35.9 a0.7 0.7 0 1 0 1.4 0 a0.7 0.7 0 1 0 -1.4 0 ZM77.9 42.3 a0.7 0.7 0 1 0 1.5 0 a0.7 0.7 0 1 0 -1.5 0 ZM78.9 49.0 a0.8 0.8 0 1 0 1.5 0 a0.8 0.8 0 1 0 -1.5 0 ZM78.8 55.7 a0.8 0.8 0 1 0 1.6 0 a0.8 0.8 0 1 0 -1.6 0 ZM77.6 62.3 a0.8 0.8 0 1 0 1.7 0 a0.8 0.8 0 1 0 -1.7 0 ZM75.3 68.7 a0.9 0.9 0 1 0 1.7 0 a0.9 0.9 0 1 0 -1.7 0 ZM71.6 74.7 a0.9 0.9 0 1 0 1.8 0 a0.9 0.9 0 1 0 -1.8 0 ZM66.4 79.5 a0.9 0.9 0 1 0 1.8 0 a0.9 0.9 0 1 0 -1.8 0 ZM60.1 82.7 a0.9 0.9 0 1 0 1.9 0 a0.9 0.9 0 1 0 -1.9 0 ZM53.1 84.0 a0.9 0.9 0 1 0 1.9 0 a0.9 0.9 0 1 0 -1.9 0 ZM46.1 83.5 a1.0 1.0 0 1 0 1.9 0 a1.0 1.0 0 1 0 -1.9 0 ZM39.5 81.6 a1.0 1.0 0 1 0 1.9 0 a1.0 1.0 0 1 0 -1.9 0 ZM33.4 78.8 a1.0 1.0 0 1 0 2.0 0 a1.0 1.0 0 1 0 -2.0 0 ZM27.7 75.0 a1.0 1.0 0 1 0 2.0 0 a1.0 1.0 0 1 0 -2.0 0 ZM22.8 70.0 a1.0 1.0 0 1 0 2.0 0 a1.0 1.0 0 1 0 -2.0 0 ZM19.2 63.9 a1.0 1.0 0 1 0 1.9 0 a1.0 1.0 0 1 0 -1.9 0 ZM17.4 57.0 a1.0 1.0 0 1 0 1.9 0 a1.0 1.0 0 1 0 -1.9 0 ZM17.8 49.9 a0.9 0.9 0 1 0 1.9 0 a0.9 0.9 0 1 0 -1.9 0 ZM19.9 43.3 a0.9 0.9 0 1 0 1.8 0 a0.9 0.9 0 1 0 -1.8 0 ZM23.4 37.3 a0.9 0.9 0 1 0 1.8 0 a0.9 0.9 0 1 0 -1.8 0 ZM27.8 32.2 a0.9 0.9 0 1 0 1.7 0 a0.9 0.9 0 1 0 -1.7 0 Z',p:'M50 36 C51.6 42 58.6 47.2 58.6 55 C58.6 60.4 54.8 64.2 50 64.2 C45.2 64.2 41.4 60.4 41.4 55 C41.4 47.2 48.4 42 50 36 Z'};
+GART.desklamp={b:'M14 34 C22 24 78 24 86 34 L80 46 H20 Z M47.5 46 V80 H52.5 V46 Z M26 88 C30 80 70 80 74 88 V92 H26 Z'+C_(50,47,3),
+  s:'M50 0 H100 V100 H50 Z M0 40 H100 V48 H0 Z',
+  l:['M20 46 H80','M18 38 C30 32 70 32 82 38','M26 30 C40 27 60 27 74 30','M62 46 V58','M28 88 H72','M30 84 C40 81 60 81 70 84'],d:C_(62,60,1.6)};
+TH_('leech','dark','PT Serif',{sc:'lamp',en:'bleed',wp:'bonds'});
+ACCENT['predator/blood-leech']='leech';GLYPH['blood-leech']='leech';HOLD_OF.bonds=600;
+SCENES.lamp=function(){return '<div class="cone"></div><div class="pool"></div>'+sil('desklamp','s-lamp-1');};
+TEX_SC.lamp='grain';DUSTY.lamp=1;
+GRADE.lamp=[['150,210,140',.13,50,0,52],['150,24,40',.16,96,98,56],['96,74,40',.1,2,96,50]];
+HAZE.lamp=[[120,190,130],[160,40,50]];
+WGRADE.bonds=['130,196,130','176,30,46'];
+ENTER.bleed={kf:[{opacity:0,filter:'blur(8px)',color:'#7A0E18',textShadow:'0 0 18px rgba(150,20,30,.8)'},{opacity:.9,filter:'blur(1.5px)',color:'#A3202C',textShadow:'0 0 10px rgba(150,20,30,.45)',offset:.5},{opacity:1,filter:'blur(0)',textShadow:'0 0 0 rgba(0,0,0,0)'}],dur:1500,each:.06,__s:1};
+WIPES.bonds=function(W,fn){var Wd=innerWidth,H=innerHeight,NS='http://www.w3.org/2000/svg',D=1600,inA=[],outA=[],ph=TOUCH;
+  /* тёмная комната и зелёный свет лампы сверху */
+  var bg=dv(W,'inset:0;tex:grain;background:radial-gradient(ellipse 60% 48% at 50% 6%,rgba(96,150,96,.2),rgba(40,70,50,.07) 55%,rgba(0,0,0,0) 80%),linear-gradient(180deg,#0A0F0C 0%,#070A09 55%,#0C0708 100%);opacity:0');
+  var fog=dv(W,'left:-15%;top:-10%;width:130%;height:110%;tex:fog;opacity:0;mix-blend-mode:screen');
+  var cw=Math.min(Wd*1.15,1300),cone=dv(W,'left:'+((Wd-cw)/2).toFixed(0)+'px;top:-4vh;width:'+cw.toFixed(0)+'px;height:'+(H*.96).toFixed(0)+'px;background:radial-gradient(ellipse 46% 80% at 50% 0%,rgba(176,218,146,.2),rgba(110,170,100,.07) 52%,rgba(0,0,0,0) 78%);clip-path:polygon(41% 0,59% 0,100% 100%,0 100%);opacity:0');
+  inA.push([bg,[{opacity:0},{opacity:1}],340,'ease-in'],[fog,[{opacity:0},{opacity:.06}],D,'ease-out'],[cone,at([{opacity:0},{opacity:1}],160,900),900,'ease-out']);
+  /* нити крови: с двух краёв к узлу, потом каждая обвивает знак кольцом, кольца переплетаются */
+  var GZ=ph?150:190,cx=Wd/2,cy=H*.47,Rk=GZ*.62,sw=ph?6:8,A=sw*1.7;
+  var sv=document.createElementNS(NS,'svg');sv.setAttribute('width',Wd);sv.setAttribute('height',H);sv.style.cssText='position:absolute;left:0;top:0;overflow:visible';W.appendChild(sv);
+  sv.innerHTML='<defs><linearGradient id="bnL" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="'+cx+'" y2="0"><stop offset="0" stop-color="#3A0308"/><stop offset=".6" stop-color="#8A0E1A"/><stop offset="1" stop-color="#C02E3A"/></linearGradient>'+
+    '<linearGradient id="bnR" gradientUnits="userSpaceOnUse" x1="'+Wd+'" y1="0" x2="'+cx+'" y2="0"><stop offset="0" stop-color="#3A0308"/><stop offset=".6" stop-color="#8A0E1A"/><stop offset="1" stop-color="#C02E3A"/></linearGradient>'+
+    '<linearGradient id="bnK" gradientUnits="userSpaceOnUse" x1="'+(cx-Rk)+'" y1="'+(cy-Rk)+'" x2="'+(cx+Rk)+'" y2="'+(cy+Rk)+'"><stop offset="0" stop-color="#D2404C"/><stop offset=".5" stop-color="#8E0F1A"/><stop offset="1" stop-color="#4A050C"/></linearGradient></defs>';
+  function P(d,st){var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('pathLength','1');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');
+    p.style.cssText='stroke-dasharray:1 1;stroke-dashoffset:1;'+st;return p;}
+  var parts=[],tails=[],loops=[],drops=[];
+  var gK=document.createElementNS(NS,'g');gK.style.transformOrigin=cx+'px '+cy+'px';
+  [-1,1].forEach(function(sd,si){
+    var x0=sd<0?-40:Wd+40,y0=cy+sd*H*.14,ax=cx+sd*Rk,td='M'+x0+' '+y0.toFixed(0)+' C'+(x0+(ax-x0)*.36).toFixed(0)+' '+(y0-sd*H*.16).toFixed(0)+' '+ax.toFixed(0)+' '+(cy-sd*H*.09).toFixed(0)+' '+ax.toFixed(0)+' '+cy.toFixed(0);
+    var th0=sd<0?Math.PI:0,ld='M'+ax.toFixed(1)+' '+cy.toFixed(1);for(var i=1,n=96;i<=n;i++){var t=i/n*2*Math.PI,th=th0+t,r=Rk-sd*A*Math.sin(3*th);ld+=' L'+(cx+r*Math.cos(th)).toFixed(1)+' '+(cy+r*Math.sin(th)).toFixed(1);}
+    var gr=sd<0?'url(#bnL)':'url(#bnR)';
+    var tsh=P(td,'stroke:rgba(0,0,0,.5);stroke-width:'+(sw*1.7).toFixed(1)+'px;transform:translate(2px,4px)'),tb=P(td,'stroke:'+gr+';stroke-width:'+sw+'px'),th=P(td,'stroke:rgba(255,176,180,.42);stroke-width:'+(sw*.22).toFixed(1)+'px;transform:translate(0,-'+(sw*.22).toFixed(1)+'px)');
+    var lsh=P(ld,'stroke:rgba(0,0,0,.55);stroke-width:'+(sw*1.9).toFixed(1)+'px'),lb=P(ld,'stroke:url(#bnK);stroke-width:'+sw+'px'),lh=P(ld,'stroke:rgba(255,176,180,.4);stroke-width:'+(sw*.22).toFixed(1)+'px;transform:translate(0,-'+(sw*.2).toFixed(1)+'px)');
+    [tsh,tb,th].forEach(function(p){sv.appendChild(p);});var gl=document.createElementNS(NS,'g');gl.style.transformOrigin=cx+'px '+cy+'px';[lsh,lb,lh].forEach(function(p){gl.appendChild(p);});gK.appendChild(gl);
+    var t0=140+si*90;[tsh,tb,th].forEach(function(p){inA.push([p,at([{strokeDashoffset:1},{strokeDashoffset:0}],t0,820),820,'cubic-bezier(.45,.05,.3,1)']);});
+    [lsh,lb,lh].forEach(function(p){inA.push([p,at([{strokeDashoffset:1},{strokeDashoffset:0}],820+si*60,D),D,'cubic-bezier(.4,0,.25,1)']);});
+    tails.push(tsh,tb,th);loops.push(gl);parts.push(lh,th);
+    /* капля на конце нити бежит перед ней */
+    var hd=document.createElementNS(NS,'circle');hd.setAttribute('r',(sw*.78).toFixed(1));hd.setAttribute('fill','#D4404C');hd.setAttribute('cx','0');hd.setAttribute('cy','0');hd.style.opacity=0;sv.appendChild(hd);drops.push(hd);
+    tb._len=0;try{var L=tb.getTotalLength(),kf=[];for(var q=0;q<=12;q++){var pt=tb.getPointAtLength(L*q/12);kf.push({transform:'translate('+pt.x.toFixed(0)+'px,'+pt.y.toFixed(0)+'px)',opacity:q===0?0:(q===12?0:1)});}
+      inA.push([hd,at(kf,t0,820),820,'cubic-bezier(.45,.05,.3,1)']);}catch(e){}
+  });
+  sv.appendChild(gK);
+  inA.push([gK,at([{transform:'scale(1.06)'},{transform:'scale(1.06)',offset:.7},{transform:'scale(.985)',offset:.88},{transform:'scale(1)'}],0,D),D,'ease-in-out']);
+  /* капли срываются с нижней петли */
+  var drip=[];for(var k=0;k<(ph?2:3);k++){var dx=cx+(k-1)*Rk*.42,dy=cy+Rk*(1-.12*Math.abs(k-1))+sw*.4,e=dv(W,'left:'+(dx-3).toFixed(0)+'px;top:'+dy.toFixed(0)+'px;width:6px;height:8px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:radial-gradient(circle at 40% 35%,#F07A84,#9A1320 55%,#4A040A);opacity:0');drip.push(e);}
+  /* знак: пиявка кольцом вокруг капли */
+  var g=glyph(W,W.dataset.glyph||'leech','#D8C58C','#0F0B09',GZ);g.style.top=cy.toFixed(0)+'px';g.style.setProperty('--gd','1000ms');
+  inA.push([g,at([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],900,D),D,'cubic-bezier(.2,.7,.3,1)']);
+  var dp=g.querySelector('.gl-petal');if(dp){dp.style.animation='none';dp.setAttribute('fill','#7A0C16');dp.style.transformBox='fill-box';dp.style.transformOrigin='50% 70%';dp.style.opacity='0';inA.push([dp,at([{opacity:0},{opacity:1}],1250,D),D,'ease-out']);}
+  inA=inA.concat(motes(W,ph?10:18,D,[cx-cw*.3,0,cx+cw*.3,H*.75],'rgba(206,232,186,.75)'));
+  /* микродвижения: лампа дышит, узел чуть дышит, по нитям бежит блик, капля бьётся, с петли срываются капли */
+  micro(cone,[{opacity:1},{opacity:.84}],1700,D*TSc,{dir:'alternate'});
+  micro(gK,[{transform:'scale(1)'},{transform:'scale(1.014)'}],1600,D*TSc+120,{dir:'alternate'});
+  parts.forEach(function(p,i){micro(p,[{opacity:1},{opacity:.35}],900+i*170,D*TSc,{dir:'alternate'});});
+  if(dp)micro(dp,[{transform:'scale(1)'},{transform:'scale(1.09)'}],820,D*TSc,{dir:'alternate'});
+  drip.forEach(function(e,i){micro(e,[{transform:'translateY(0) scale(.5)',opacity:0},{transform:'translateY(4px) scale(1)',opacity:.95,offset:.25},{transform:'translateY('+(ph?34:48)+'px) scale(.8,1.25)',opacity:0}],1500+i*260,D*TSc+i*300,{});});
+  /* уход: знак гаснет, кольца распускаются в разные стороны, хвосты нитей втягиваются в узел, комната гаснет последней */
+  var D2=1150;
+  outA.push([g,[{opacity:1,transform:'none'},{opacity:0,transform:'scale(.95)'}],480,'ease-in-out']);
+  loops.forEach(function(gl,i){var s=i?1:-1;outA.push([gl,at([{transform:'none',opacity:1},{transform:'rotate('+(s*34)+'deg) scale(1.35)',opacity:0}],80,D2*.6),D2*.6,'cubic-bezier(.45,0,.6,1)']);});
+  tails.forEach(function(p){outA.push([p,at([{strokeDashoffset:0,opacity:1},{strokeDashoffset:-.82,opacity:1,offset:.78},{strokeDashoffset:-1,opacity:0}],40,D2*.6),D2*.6,'cubic-bezier(.6,0,.4,1)']);});
+  drops.forEach(function(e){outA.push([e,[{opacity:0},{opacity:0}],100,'linear']);});
+  drip.forEach(function(e){outA.push([e,[{opacity:.6},{opacity:0}],200,'linear']);});
+  outA.push([cone,at([{opacity:1},{opacity:0}],380,D2),D2,'ease-in-out'],[fog,[{opacity:.06},{opacity:0}],500,'linear'],[bg,at([{opacity:1},{opacity:1,offset:.3},{opacity:0}],760,D2),D2,'ease-in-out']);
+  return seq(inA,fn,outA);};
 Object.keys(WIPES).forEach(function(k){if(k==='folder'||k==='journal'||k==='fade')return;var f=WIPES[k],P=WGRADE[k]||WAMB[k]||['230,200,150','90,90,140'];WIPES[k]=function(W,fn,pt){var s=f(W,fn,pt);
   try{var C=dv(W,'inset:0;pointer-events:none;opacity:0;z-index:6'),va=k==='ribbons'?.1:.34;
     var G=dv(C,'inset:-4%;background:radial-gradient(circle at 6% 10%,rgba('+P[0]+',.17) 0,rgba('+P[0]+',0) 62vmax),radial-gradient(circle at 94% 92%,rgba('+P[1]+',.2) 0,rgba('+P[1]+',0) 66vmax),radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 54%,rgba(0,0,0,'+va+'))');
@@ -1438,6 +1604,7 @@ Object.keys(WIPES).forEach(function(k){var f=WIPES[k];WIPES[k]=function(W,fn,pt)
   try{s.promise.then(off,off);var f0=s.finish;s.finish=function(){off();return f0.apply(this,arguments);};}catch(e){off();}return s;};});
 /*ART-END*/
 var WIPE_OF={alley:'blood',home:'ash',eden:'curtain',dossier:'folder',chronicle:'ink',vitrine:'vitrine',city:'subway',heraldry:'banner',reference:'dots',gallery:'brush',grimoire:'page',riot:'flag',ward:'ribbons',reading:'leaves'};
+WIPE_OF.leech='bonds'; /* v2.41 — «Кровавая пиявка» */
 var lastNav=0;
 function wipeKind(href){
   var to=routeKey(href),kt=kindOf(href),kf=kindOf();

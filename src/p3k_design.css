@@ -409,3 +409,17 @@ html[data-rd="heraldry"][data-crest="malkavian"]{--ra1:#4FB3C8;--rglow:79,179,20
 /* v2.34: шторка — отдельный изолированный слой; пока она идёт, анимации фона стоят */
 #rdWipe{contain:strict;isolation:isolate}
 html.rd-wiping #rdDeco *,html.rd-wiping #rdDeco{animation-play-state:paused!important}
+/* v2.41 — «Кровавая пиявка»: бутылочно-зелёный с багровым, строгий PT Serif учётного журнала, сцена «Свет лампы» */
+html[data-rd="leech"]{--rbg:#080B09;--rbg2:#0E1410;--rcard:#111812;--rfg:#E6E1D2;--rmut:#A2AC9C;--rline:#26352A;--ra1:#7FB27A;--ra2:#8E1622;--ra3:#C9A44C;--rglow:127,178,122;--rfont:"PT Serif"}
+html[data-rd="leech"] #app .jcard{background:#0E1410;border:1px solid #26352A;border-top:3px solid #8E1622;border-radius:2px;box-shadow:0 18px 40px -22px #000}
+html[data-rd="leech"] #app .jcard h1{font-family:"PT Serif",serif;font-weight:700;color:#E9E3CF;letter-spacing:.01em}
+html[data-rd="leech"] #app .sec-head h2{font-family:"PT Serif",serif;font-weight:700;color:#C9D8B8}
+html[data-rd="leech"] #app .panel,html[data-rd="leech"] #app .def,html[data-rd="leech"] #app .card{background:#111812;border-radius:2px}
+html[data-rd="leech"] #app .panel{border-left:3px solid #8E1622}
+html[data-rd="leech"] #app .def .l,html[data-rd="leech"] #app .strip .l{color:#7FB27A}
+html[data-rd="leech"] #app .portrait{border-radius:2px;border:1px solid #26352A;box-shadow:0 24px 44px -20px #000}
+.sc-lamp .cone{position:absolute;left:50%;top:-6vh;width:min(110vw,1300px);height:88vh;transform:translateX(-50%);background:radial-gradient(ellipse 46% 80% at 50% 0%,rgba(170,214,140,.13),rgba(110,170,100,.05) 52%,transparent 78%);clip-path:polygon(41% 0,59% 0,100% 100%,0 100%);animation:rdLampBreath 6s ease-in-out infinite alternate}
+.sc-lamp .pool{position:absolute;left:50%;bottom:-18vh;width:90vw;height:46vh;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(150,200,120,.07),transparent 70%)}
+.sc-sil.s-lamp-1{right:5vw;top:12vh;width:min(20vw,220px);height:min(20vw,220px);opacity:.07}
+@keyframes rdLampBreath{0%{opacity:.82}50%{opacity:1}100%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.sc-lamp .cone{animation:none}}

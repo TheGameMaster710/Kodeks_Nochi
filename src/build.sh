@@ -16,6 +16,10 @@ js=js.replace("'%%BORO%%'",json.dumps(bo,ensure_ascii=False))
 js=js.replace("'%%ICONS%%'",open('grim_assets/icons.json').read())
 assert '%%' not in js
 open('p3x_grim.built.js','w').write(js)
+# фон «Журнала»: тёмный дуб плиткой
+css=open('style.css').read().replace('%%OAK%%','data:image/jpeg;base64,'+B.b64encode(open('grim_assets/oak.jpg','rb').read()).decode())
+assert '%%OAK%%' not in css
+open('style.css','w').write(css)
 PY
 { cat p1_head.html p2_body.html p3a_core.js p3b_pages.js p3c_dice.js p3d_tools.js p3f_auth.js p3g_pcsync.js p3h_coterie.js p3i_gm.js p3j_sheet.js p3k_design.js p3l_music.js p3m_groups.js p3e_home.js; } \
   | sed "s|href=\"style.css\"|href=\"style.css?v=$V\"|; s|src=\"data.js\"|src=\"data.js?v=$V\"|" > index.html
