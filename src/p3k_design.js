@@ -25,8 +25,9 @@ var FAMILY={person:'dossier',player:'dossier',threat:'dossier',lore:'chronicle',
   clan:'heraldry',sect:'heraldry',merit:'reference',disc:'reference',ritual:'reference',predator:'reference'};
 var ACCENT={'place/eden':'eden','predator/stray-cat':'alley','predator/bagger':'ward','place/library':'reading','item/seymour-painting':'gallery','item/payne-diary':'grimoire','sect/anarchs':'riot'};
 var OVR={'lore/great-fire':{sc:'ashfall',wp:'smoke',en:'burn',fx:'ash'},'merit/ash-child':{sc:'candles',wp:'candles',en:'smoke',fx:'ashlite'},'clan/gangrel':{en:'claw'},'clan/malkavian':{en:'shake'},'merit/fire-brand':{sc:'glowsnow',wp:'ice',en:'freeze',fx:'ash'},'lore/jared-execution':{wp:'dawn'}};
-var GLYPH={'jared-execution':'urnrose','ash-child':'bowl','sparrow-ring':'sparrow','seymour-painting':'frame','payne-diary':'book',tremere:'tremere',brujah:'brujah',nosferatu:'bat',camarilla:'rose',anarchs:'fist',gangrel:'eagle',malkavian:'ball'};
-var CREST={tremere:'#9B4DD6',brujah:'#D7263D',nosferatu:'#7E9B5A',camarilla:'#C9A44C',gangrel:'#8C6A3F',malkavian:'#4FB3C8'};
+var GLYPH={'jared-execution':'urnrose','ash-child':'bowl','sparrow-ring':'sparrow','seymour-painting':'frame','payne-diary':'book',tremere:'tremere',brujah:'brujah',nosferatu:'bat',camarilla:'rose',anarchs:'fist',gangrel:'eagle',malkavian:'ball',ventrue:'denarius'};
+var CREST={tremere:'#9B4DD6',brujah:'#D7263D',nosferatu:'#7E9B5A',camarilla:'#C9A44C',gangrel:'#8C6A3F',malkavian:'#4FB3C8',ventrue:'#C79A2E'};
+var CLOTH={ventrue:'#2B1710'};
 var TEST_ONLY=false;
 var TEST=[['','Титул','лента сцен'],['cat/people','Списки разделов','каталожный ящик'],['person/heinz','Личности','досье'],
   ['domain/brownsville','Домены и локации','уличный указатель'],['place/eden','Ключевая запись','личный акцент'],['lore/hecate-war','Лоршиты','летопись'],
@@ -369,7 +370,26 @@ function MIR_(d){return d.replace(/(-?\d+\.?\d*)\s+(-?\d+\.?\d*)/g,function(m,x,
 function RING_(cx,cy,R,n,r,skip){var s='';for(var i=0;i<n;i++){if(skip&&skip(i))continue;var a=i*2*Math.PI/n-Math.PI/2;s+=C_(+(cx+R*Math.cos(a)).toFixed(2),+(cy+R*Math.sin(a)).toFixed(2),r);}return s;}
 var EAGLE_W='M45 31 C35 25 21 22 5 21 L12 27 L3 31 L13 35 L5 40 L16 43 L9 49 L21 50 L17 56 L29 54 L37 50 C41 46 44 41 45 36 Z';
 var EAGLE_F='M40 35 L12 27 M40 38 L13 35 M39 41 L16 43 M38 44 L21 50 M36 47 L29 54';
+function TQ_(x0,y0,cx,cy,x1,y1,w){var dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,nx=-dy/L*w,ny=dx/L*w,f=function(v){return +v.toFixed(2);};return 'M'+x0+' '+y0+'Q'+f(cx+nx)+' '+f(cy+ny)+' '+x1+' '+y1+'Q'+f(cx-nx)+' '+f(cy-ny)+' '+x0+' '+y0+'Z';}
+function LF_(x,y,a,L,w,rev){var r=a*Math.PI/180,c=Math.cos(r),n=Math.sin(r),P=function(u,v){return (x+u*c-v*n).toFixed(2)+' '+(y+u*n+v*c).toFixed(2);},k=rev?-w:w;return 'M'+P(0,0)+'C'+P(L*.3,-k)+' '+P(L*.7,-k)+' '+P(L,0)+'C'+P(L*.7,k)+' '+P(L*.3,k)+' '+P(0,0)+'Z';}
+function LAUREL_(q){return q.map(function(v){var r=v[2]*Math.PI/180;return LF_(v[0],v[1],v[2],v[3],v[4])+LF_(v[0]+Math.cos(r)*1.1,v[1]+Math.sin(r)*1.1,v[2],v[3]-2.1,v[4]-1.05,1)+TQ_(v[0]+Math.cos(r)*1.5,v[1]+Math.sin(r)*1.5,v[0]+Math.cos(r)*v[3]*.5,v[1]+Math.sin(r)*v[3]*.5,v[0]+Math.cos(r)*(v[3]-3),v[1]+Math.sin(r)*(v[3]-3),.28);}).join('');}
 var GART={
+ denarius:{b:'M50 4.6 C62 3.6 75 8.6 83.6 17.4 C92 26 96.2 38 95.2 51 C94.6 63 89.4 75.4 80.6 83.6 C72 91.8 61 95.8 49 95.2 C37 95.4 25 90.4 16.6 82 C8.4 73.6 4 62 4.8 49.6 C4.6 37.6 9.4 25.6 18 17 C26.6 8.8 38 4.2 50 4.6 Z',
+  s:'M50 0 H100 V100 H0 V70 C40 74 62 60 78 30 Z',
+  l:[{d:C_(50,50,38.2),w:.8,o:.75},{d:'M50 7.6 C68 7.4 84 18 90 34',w:.7,o:.6},{d:'M20 78 C29 87 40 91 52 91.6',w:.7,o:.5}],
+  d:RING_(50,50,41.6,56,.95)+
+    'M36 83.5 C35.6 76 35.4 71 32.6 65.6 C27.4 60 24.4 52 24.6 43.6 C25 30.6 34.6 19.6 48 19 C56.6 18.6 63 22.4 65.6 28.6 C66.8 32 67.2 35.4 68.2 39 C68.2 40.8 67.4 41.6 67.6 43 C69.4 46.4 72.4 49.4 74.8 52.8 C75.4 54.4 74 55.6 70.8 55.8 C70.4 57 71.6 58.4 72 59.8 C71.8 61 70.6 61.4 69.6 61.8 C70.6 62.6 71.2 63.8 70.6 65.2 C69.6 66 69.2 66.8 69.8 68.4 C70.6 71 69.6 74.2 66 75.2 C61.4 76 57 74.4 53.6 72.6 C52.6 76.4 54.6 80.4 59.4 84.2 C52 87.4 43 87 36 83.5 Z'+
+    'M26.4 50.6 C21.6 51.6 18.6 55 17.4 60 L20.6 58.8 L21.2 62.4 C22.4 57.6 24.6 54.4 27.6 53 Z M27.4 54 C24.6 57.6 23.8 62.4 24.8 68 L27 65.6 L29 68.2 C28 62.8 28.6 58.4 30 56.4 Z',
+  e:LAUREL_([[31,53,-112,11,3],[27.6,45,-88,11.5,3.1],[33.4,46.4,-70,10.5,2.9],[28.6,35.6,-64,11.5,3.1],[35.2,37.6,-46,10.5,2.9],[34,27.4,-36,11.5,3.1],[41,31,-22,10.5,2.8],[43.4,23.2,-8,11,3],[50,28.4,6,10,2.7],[54,23.4,22,10.5,2.7]])+
+    TQ_(59.6,39,63.6,36.4,67.6,38.8,.95)+
+    'M60.4 42.4 C62.2 40.4 65 40.4 66.6 42 C65.4 43.8 62.4 44.2 60.4 42.4 Z M64.9 41.9 A1 1 0 1 0 64.9 41.95 Z'+
+    TQ_(60,44.6,63,46,65.8,44.6,.35)+TQ_(68.6,54.6,69.2,52.2,71.6,53,.6)+TQ_(67.6,45.4,69.2,49,70.2,50.6,.3)+
+    'M71.2 60.3 C68 59.6 65 60 61.8 61.8 C63.8 63.6 65 64.2 65.9 64.3 L68.2 70.6 L70.4 64.2 C70.2 62.6 70.6 61.4 71.2 60.3 Z M66.1 61.3 L69.9 61.2 L68.2 68.6 Z'+
+    TQ_(63.4,56.6,61,60,61,64.4,.4)+
+    'M45.6 44.6 C49.2 41.6 53 44 52.4 48.6 C52 52.4 49.4 55.6 46.8 55 C44.8 54.4 45.6 51.8 45.2 49.6 C44.8 47.6 44.4 46 45.6 44.6 Z M47 46 C46.4 47 47 48.4 47.2 49.8 C47.4 51.4 46.8 53.2 47.6 53.6 C49.2 53.6 50.8 51 51.2 48.4 C51.4 45.6 49.2 44.4 47 46 Z'+TQ_(48,47.4,50.4,48.4,48.6,51.6,.45)+
+    TQ_(47,58.6,47.6,67,55.6,72.6,.8)+TQ_(49.4,62,51,67,57,71.4,.35)+
+    TQ_(39.4,62,42,72,40.4,82.6,.45)+TQ_(43.4,64,46.6,73,46.4,84,.35)+TQ_(47.8,69,50,76,53,84,.4)+TQ_(36.4,82,46,86,57,83.4,.5)+
+    TQ_(63.2,29,65.6,30.6,65.2,34.4,1.05)+TQ_(59.6,30.6,62.6,32,62,36.2,1.05)+TQ_(55.8,31.6,58.8,33.2,58.2,37.6,1.05)+TQ_(51.8,32.6,54.6,34.4,54,38.8,1.05)+TQ_(47.8,34.2,50.4,36.4,49.6,40.6,1.05)+TQ_(44.2,37,46.6,39.4,45.4,43.4,1.05)+TQ_(41.4,40.8,43.4,43.4,41.8,47.2,1.05)+TQ_(39,45,41.4,48,39.6,52,1.05)+TQ_(37.2,50,40.2,53,38.4,57,1.05)+TQ_(61.4,29.6,64,31.4,63.4,34.8,0.5)+TQ_(57.8,31,60.6,32.6,60,36.6,0.5)+TQ_(53.8,32,56.6,33.8,56,38,0.5)+TQ_(49.8,33.4,52.4,35.2,51.8,39.6,0.5)+TQ_(46,35.4,48.4,37.8,47.4,41.8,0.5)+TQ_(42.8,38.8,45,41.4,43.4,45.2,0.5)+TQ_(40.2,43,42.4,45.6,40.6,49.4,0.5)+TQ_(38,47.6,40.6,50.4,39,54.4,0.5)+TQ_(34.6,52,37.6,55,36,59.4,0.5)+TQ_(33,55.6,36.2,58.4,35,62.6,0.5)+TQ_(35.4,57.6,38.6,60,37.6,64.2,0.5)+TQ_(42.6,49,44.4,51.4,43.2,55.4,0.5)+TQ_(41,53,43,55.6,41.4,59.4,0.5),w:1.8},
  crown:{b:'M16 72 L11 34 L29 52 L38 20 L50 46 L62 20 L71 52 L89 34 L84 72 Z M13 75 H87 V88 H13 Z'+C_(11,31,4.5)+C_(38,17,4.5)+C_(62,17,4.5)+C_(89,31,4.5)+C_(50,42,4),
   s:'M50 0 H100 V100 H50 Z M0 83 H100 V100 H0 Z',
   l:['M20 68 L17 44 L30 58 L39 30 L50 54 L61 30 L70 58 L83 44 L80 68 Z','M13 78 H87','M13 85 H87','M50 33 V38 M47.5 35.5 H52.5',
@@ -1640,7 +1660,7 @@ function wipeTo(href,pt){
   TSc=(kind==='subway'||kind==='fade')?1:1.3;HOLDc=(kind==='subway'||kind==='fade')?60:(HOLD_OF[kind]||250);
   var W=document.getElementById('rdWipe');
   var hid=normH(href).split('/')[1];
-  if(W){W.dataset.crest=CREST[hid]||'#8E3BC4';W.dataset.glyph=GLYPH[hid]||'';W.style.perspective='';W.style.setProperty('--ts',TSc);W.dataset.hid=hid;}
+  if(W){W.dataset.crest=CLOTH[hid]||CREST[hid]||'#8E3BC4';W.dataset.glyph=GLYPH[hid]||'';W.style.perspective='';W.style.setProperty('--ts',TSc);W.dataset.hid=hid;}
   var go=function(){location.hash=href.replace(/^#/,'');};
   if(RM||!W){go();return;}
   try{var s=WIPES[kind](W,go,pt);running.push(s);

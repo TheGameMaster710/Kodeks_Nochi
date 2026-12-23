@@ -235,6 +235,7 @@ html[data-ui="grim"] .gx-left .strip > div:has(.gains){display:block}
 html[data-ui="grim"] .gx-left [style*="color"],html[data-ui="grim"] .gx-right .sec:not(.gx-plate) [style*="color"]{filter:brightness(.55) saturate(1.3)}
 /* правая страница: главы */
 html[data-ui="grim"] .gx-right .sec{padding:30px 0 0}
+html[data-ui="grim"] .gx-right .sec-head h3{color:var(--gx-pink)}
 html[data-ui="grim"] .gx-right .sec-head{margin-bottom:12px;flex-wrap:nowrap;align-items:center;gap:12px}
 html[data-ui="grim"] .gx-right .sec-head h2{font-size:clamp(20px,2vw,25px);color:#2A1F17;letter-spacing:.06em}
 html[data-ui="grim"] .gx-right .sec-head::after{content:'';flex:1;min-width:30px;height:1px;background:linear-gradient(90deg,rgba(70,46,22,.45),rgba(70,46,22,0))}

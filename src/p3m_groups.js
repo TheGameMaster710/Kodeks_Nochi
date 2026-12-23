@@ -49,7 +49,7 @@ CLAN_COURT.forEach(function(c,i){
   PEOPLE.forEach(function(p){if(p.clan===c.clan&&p.sect===c.sect&&c.sect!=='Вне сект'&&!(c.clan==='Малкавиан'&&c.sect==='Анархи'&&p.name!=='Мэри Таунсвилл'))add(g,p.name);});
   if(home)home.kids.push(id);
 });
-['Вентру','Тореадор'].forEach(function(cl){var g=grp('cam-'+cl,cl,{note:cl});
+['Тореадор'].forEach(function(cl){var g=grp('cam-'+cl,cl,{note:cl});
   Object.keys(PERSON).forEach(function(n){var p=PERSON[n];if(p.clan!==cl)return;
     if(p.x&&p.sect!=='Камарилья')return;if(!p.x&&court.members.concat(council.members).indexOf(n)<0)return;add(g,n);});
   cam.kids.push(g.id);});
