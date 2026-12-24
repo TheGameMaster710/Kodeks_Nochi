@@ -1,6 +1,18 @@
 cd /home/claude/v5
 # Публичные данные не должны содержать тайн — они живут в p2_gm.js (§1.3.4)
 if grep -q "gm:true" data.js; then echo "ОШИБКА: gm:true в data.js — перенеси в p2_gm.js"; exit 1; fi
+# уменьшенные копии артов для рамок в списках (images/thumb)
+python3 - <<'PY'
+import glob,os
+from PIL import Image
+os.makedirs('images/thumb',exist_ok=True)
+for f in glob.glob('images/*.jpg'):
+    n=os.path.basename(f)[:-4]
+    for w in (240,480):
+        o='images/thumb/%s-%d.jpg'%(n,w)
+        if os.path.exists(o) and os.path.getmtime(o)>=os.path.getmtime(f): continue
+        im=Image.open(f).convert('RGB'); im.resize((w,round(im.height*w/im.width)),Image.LANCZOS).save(o,quality=86)
+PY
 V=$(sed -n 's/.*<meta name="version" content="v\([0-9.]*\)".*/\1/p' p1_head.html)
 # Сайт = три файла рядом: index.html (страница и код), style.css (оформление), data.js (тексты хроники)
 cat p1_style.css p3k_design.css p3z_util.css p3l_music.css p3m_groups.css p3x_grim.css > style.css

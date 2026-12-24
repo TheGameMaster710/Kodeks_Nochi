@@ -31,8 +31,10 @@ function byName(n){if(!NAMEIX){NAMEIX={};try{CATS.forEach(function(c){c.arr.forE
 function shroudHtml(){return '<span class="gx-shroud" aria-hidden="true"></span>';}
 function hashN(s){var h=0;s=String(s);for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h);}
 function mono(name){var s=String(name||'').replace(/^[«"„]+/,'');return esc(s.charAt(0)||'·');}
+function thumb(src,sz){var m=/^images\/([\w-]+)\.jpg$/.exec(src||'');return m?'srcset="images/thumb/'+m[1]+'-240.jpg 240w,images/thumb/'+m[1]+'-480.jpg 480w" sizes="'+sz+'" ':'';}
+var IMGERR=" onerror=\"if(this.srcset){this.removeAttribute('srcset')}else{this.remove()}\"";
 function frame(x,c){
-  var img=x&&x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy"'+(x.imgPos?' style="object-position:'+esc(x.imgPos)+'"':'')+' onerror="this.remove()">':'';
+  var img=x&&x.img?'<img '+thumb(x.img,c||'(min-width:1100px) 216px, (min-width:701px) 178px, 136px')+'src="'+esc(x.img)+'" alt="" loading="lazy"'+(x.imgPos?' style="object-position:'+esc(x.imgPos)+'"':'')+IMGERR+'>':'';
   return '<span class="gx-frame'+(img?' has':'')+'" aria-hidden="true"><span class="gx-mono">'+mono(x&&x.name)+'</span>'+img+(x&&x.dead&&img?shroudHtml():'')+'<i class="s1"></i><i class="s2"></i></span>';}
 
 /* — титул: арка с артом справа от заголовка (ref: арки с искрами) — */
@@ -72,7 +74,7 @@ function atlas(app){
       var st=c?'background-image:url("'+GX_A.litho+'");background-size:440px 282px;background-position:'+(-(c[0]/1000*440-45)).toFixed(1)+'px '+(-(c[1]/640*282-45)).toFixed(1)+'px':'';
       r.insertAdjacentHTML('afterbegin','<span class="gx-lens" aria-hidden="true" style=\''+st+'\'></span>');});
     [].forEach.call(t.querySelectorAll('a.lrow, div.lrow:not(.area)'),function(r){if(r.querySelector('.gx-th'))return;var e=entryOf(r.getAttribute('href')),x=e?e.x:null,nm=r.querySelector('.nm');
-      r.insertAdjacentHTML('afterbegin','<span class="gx-th'+(x&&x.img?' has':'')+'" aria-hidden="true"><span class="gx-mono">'+mono(x?x.name:(nm?nm.textContent:''))+'</span>'+(x&&x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy" style="object-position:'+esc(x.imgPos||'50% 40%')+'" onerror="this.remove()">':'')+'</span>');});
+      r.insertAdjacentHTML('afterbegin','<span class="gx-th'+(x&&x.img?' has':'')+'" aria-hidden="true"><span class="gx-mono">'+mono(x?x.name:(nm?nm.textContent:''))+'</span>'+(x&&x.img?'<img '+thumb(x.img,'70px')+'src="'+esc(x.img)+'" alt="" loading="lazy" style="object-position:'+esc(x.imgPos||'50% 40%')+'"'+IMGERR+'>':'')+'</span>');});
   });
 }
 
@@ -142,7 +144,7 @@ function stick(L){if(!L)return;var fit=L.offsetHeight<innerHeight-100&&innerWidt
 
 /* ═══ СХЕМЫ (вторая итерация): свиток, доска расследования, литография, шкала Пристли ═══ */
 function med(name,big){
-  var e=byName(name),x=e?e.x:null,img=x&&x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy" style="object-position:'+esc(x.imgPos||'50% 20%')+'" onerror="this.remove()">':'';
+  var e=byName(name),x=e?e.x:null,img=x&&x.img?'<img '+thumb(x.img,'130px')+'src="'+esc(x.img)+'" alt="" loading="lazy" style="object-position:'+esc(x.imgPos||'50% 20%')+'"'+IMGERR+'>':'';
   return '<span class="gx-med'+(img?' has':'')+(big?' big':'')+(x&&x.dead?' dead':'')+(!name?' gx-vac':'')+'" aria-hidden="true"><span class="gx-mono">'+(name?mono(name):'')+'</span>'+img+(x&&x.dead&&img?'<span class="gx-shroud gx-shr-r" aria-hidden="true"></span>':'')+'</span>';}
 /* — свиток с медальонами: Двор, ячейки, иерархии кланов — */
 function roll(app){
