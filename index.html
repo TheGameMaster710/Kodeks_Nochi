@@ -2,13 +2,13 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v2.43">
+<meta name="version" content="v2.44">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кодекс Ночи — хроника V5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2.43">
+<link rel="stylesheet" href="style.css?v=2.44">
 <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore-compat.js"></script>
@@ -106,7 +106,7 @@
   <div class="sess-body" id="sessBody"></div>
 </aside>
 
-<script src="data.js?v=2.43"></script>
+<script src="data.js?v=2.44"></script>
 <script>
 
 var CATS=[
@@ -2536,9 +2536,9 @@ var FAMILY={person:'dossier',player:'dossier',threat:'dossier',lore:'chronicle',
   clan:'heraldry',sect:'heraldry',merit:'reference',disc:'reference',ritual:'reference',predator:'reference'};
 var ACCENT={'place/eden':'eden','predator/stray-cat':'alley','predator/bagger':'ward','place/library':'reading','item/seymour-painting':'gallery','item/payne-diary':'grimoire','sect/anarchs':'riot'};
 var OVR={'lore/great-fire':{sc:'ashfall',wp:'smoke',en:'burn',fx:'ash'},'merit/ash-child':{sc:'candles',wp:'candles',en:'smoke',fx:'ashlite'},'clan/gangrel':{en:'claw'},'clan/malkavian':{en:'shake'},'merit/fire-brand':{sc:'glowsnow',wp:'ice',en:'freeze',fx:'ash'},'lore/jared-execution':{wp:'dawn'}};
-var GLYPH={'jared-execution':'urnrose','ash-child':'bowl','sparrow-ring':'sparrow','seymour-painting':'frame','payne-diary':'book',tremere:'tremere',brujah:'brujah',nosferatu:'bat',camarilla:'rose',anarchs:'fist',gangrel:'eagle',malkavian:'ball',ventrue:'denarius'};
-var CREST={tremere:'#9B4DD6',brujah:'#D7263D',nosferatu:'#7E9B5A',camarilla:'#C9A44C',gangrel:'#8C6A3F',malkavian:'#4FB3C8',ventrue:'#C79A2E'};
-var CLOTH={ventrue:'#2B1710'};
+var GLYPH={'jared-execution':'urnrose','ash-child':'bowl','sparrow-ring':'sparrow','seymour-painting':'frame','payne-diary':'book',tremere:'tremere',brujah:'brujah',nosferatu:'bat',camarilla:'rose',anarchs:'fist',gangrel:'eagle',malkavian:'ball',ventrue:'denarius',toreador:'mask'};
+var CREST={tremere:'#9B4DD6',brujah:'#D7263D',nosferatu:'#7E9B5A',camarilla:'#C9A44C',gangrel:'#8C6A3F',malkavian:'#4FB3C8',ventrue:'#C79A2E',toreador:'#C9A24A'};
+var CLOTH={ventrue:'#2B1710',toreador:'#5A1020'};
 var TEST_ONLY=false;
 var TEST=[['','Титул','лента сцен'],['cat/people','Списки разделов','каталожный ящик'],['person/heinz','Личности','досье'],
   ['domain/brownsville','Домены и локации','уличный указатель'],['place/eden','Ключевая запись','личный акцент'],['lore/hecate-war','Лоршиты','летопись'],
@@ -2885,6 +2885,19 @@ function TQ_(x0,y0,cx,cy,x1,y1,w){var dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,n
 function LF_(x,y,a,L,w,rev){var r=a*Math.PI/180,c=Math.cos(r),n=Math.sin(r),P=function(u,v){return (x+u*c-v*n).toFixed(2)+' '+(y+u*n+v*c).toFixed(2);},k=rev?-w:w;return 'M'+P(0,0)+'C'+P(L*.3,-k)+' '+P(L*.7,-k)+' '+P(L,0)+'C'+P(L*.7,k)+' '+P(L*.3,k)+' '+P(0,0)+'Z';}
 function LAUREL_(q){return q.map(function(v){var r=v[2]*Math.PI/180;return LF_(v[0],v[1],v[2],v[3],v[4])+LF_(v[0]+Math.cos(r)*1.1,v[1]+Math.sin(r)*1.1,v[2],v[3]-2.1,v[4]-1.05,1)+TQ_(v[0]+Math.cos(r)*1.5,v[1]+Math.sin(r)*1.5,v[0]+Math.cos(r)*v[3]*.5,v[1]+Math.sin(r)*v[3]*.5,v[0]+Math.cos(r)*(v[3]-3),v[1]+Math.sin(r)*(v[3]-3),.28);}).join('');}
 var GART={
+ mask:{b:'M50 6.5 C65.5 6.5 77.6 16 78.6 33 C79.6 51 76 66.6 68 79 C62.4 87.4 57 92.4 50 92.4 C43 92.4 37.6 87.4 32 79 C24 66.6 20.4 51 21.4 33 C22.4 16 34.5 6.5 50 6.5 Z M21.3 37.4 C13 38 6.6 45 8.6 54.6 C10.2 62 4.4 67 2.6 77.6 L9.4 74 L12.4 81.8 C13.4 72 18.6 66.6 17.6 57.6 C16.8 51.4 18.4 47.6 21.9 46.8 Z '+MIR_('M21.3 37.4 C13 38 6.6 45 8.6 54.6 C10.2 62 4.4 67 2.6 77.6 L9.4 74 L12.4 81.8 C13.4 72 18.6 66.6 17.6 57.6 C16.8 51.4 18.4 47.6 21.9 46.8 Z'),
+  s:'M0 30 H24 V100 H0 Z M52 0 H100 V100 H52 Z',hs:2.3,
+  l:[{d:'M20.6 40.6 C14 42.6 11.4 48 13 55 C14 61.6 9.6 66.6 7.4 73.4',w:.8,o:.8},{d:'M79.4 40.6 C86 42.6 88.6 48 87 55 C86 61.6 90.4 66.6 92.6 73.4',w:.8,o:.8}],
+  d:'M50 9.4 C64 9.4 75 18 75.8 33.2 C76.6 50.4 73.2 65.2 65.6 77.4 C60.6 85.2 56 89.6 50 89.6 C44 89.6 39.4 85.2 34.4 77.4 C26.8 65.2 23.4 50.4 24.2 33.2 C25 18 36 9.4 50 9.4 Z',
+  e:'M30.4 42.6 C33.4 36.8 42.4 36.4 46.2 43.6 C41.4 47.4 34.4 47.2 30.4 42.6 Z M69.6 42.6 C66.6 36.8 57.6 36.4 53.8 43.6 C58.6 47.4 65.6 47.2 69.6 42.6 Z'+
+    TQ_(28,36.4,36.6,29,46.4,35,-.95)+TQ_(72,36.4,63.4,29,53.6,35,.95)+
+    TQ_(46.6,36,48.4,48,45,57.6,.6)+TQ_(53.4,36,51.6,48,55,57.6,.95)+
+    TQ_(44.4,58.4,45.4,62.6,48.4,61.6,.8)+TQ_(55.6,58.4,54.6,62.6,51.6,61.6,.8)+TQ_(48,62.2,50,63.8,52,62.2,.6)+
+    'M39.6 71.4 C43.4 69.2 46.6 67.4 48.4 67.6 C49.4 67.7 49.6 68.2 50 68.2 C50.4 68.2 50.6 67.7 51.6 67.6 C53.4 67.4 56.6 69.2 60.4 71.4 C56.4 71.2 53.4 71.9 50 71.9 C46.6 71.9 43.6 71.2 39.6 71.4 Z'+
+    TQ_(43.4,74.6,50,78.6,56.6,74.6,.7)+TQ_(46.4,81.4,50,82.6,53.6,81.4,.45)+
+    'M43.4 9.2 L45.4 9.2 L41.4 17.6 L44 24 L38.6 30.9 L40.3 34.3 L39.6 39.4 L37.8 39.4 L38.6 34.6 L36.2 30.6 L41.8 23.8 L39.2 17.4 Z M43 23.4 L48.6 27.4 L42.4 25.2 Z'+
+    'M38.4 45.4 L40.2 45.4 L37.3 51.4 L40.4 56 L36 61.9 L36.6 66.4 L34.6 62 L38.4 56 L35.2 51.6 Z M36 52 L31.4 54.8 L36.4 50.6 Z'+
+    [[62,14,71,23,72.4,33],[65.6,18.4,72.6,27,73.4,38],[72.8,45,71.4,56,65.4,67],[70,49,68.4,58,62.6,68],[66.8,53,65.4,61,60.6,67.6],[64.4,71,60.4,78.6,55.4,84.6],[61.4,71.6,58.4,77.4,54,82.4],[27.4,48.6,28.6,55,31,60],[29.6,60.6,32,68,36.4,75],[31.6,18,27.4,24,26.8,32],[35,13.8,29.6,18.6,28,24],[30.6,49.4,33,50.6,35,50.2],[62.6,50.4,66.6,51,69.6,48.6],[60.6,53.4,65,54.4,69,52]].map(function(q){return TQ_(q[0],q[1],q[2],q[3],q[4],q[5],.4);}).join('')},
  denarius:{b:'M50 4.6 C62 3.6 75 8.6 83.6 17.4 C92 26 96.2 38 95.2 51 C94.6 63 89.4 75.4 80.6 83.6 C72 91.8 61 95.8 49 95.2 C37 95.4 25 90.4 16.6 82 C8.4 73.6 4 62 4.8 49.6 C4.6 37.6 9.4 25.6 18 17 C26.6 8.8 38 4.2 50 4.6 Z',
   s:'M50 0 H100 V100 H0 V70 C40 74 62 60 78 30 Z',
   l:[{d:C_(50,50,38.2),w:.8,o:.75},{d:'M50 7.6 C68 7.4 84 18 90 34',w:.7,o:.6},{d:'M20 78 C29 87 40 91 52 91.6',w:.7,o:.5}],
@@ -4493,10 +4506,6 @@ CLAN_COURT.forEach(function(c,i){
   PEOPLE.forEach(function(p){if(p.clan===c.clan&&p.sect===c.sect&&c.sect!=='Вне сект'&&!(c.clan==='Малкавиан'&&c.sect==='Анархи'&&p.name!=='Мэри Таунсвилл'))add(g,p.name);});
   if(home)home.kids.push(id);
 });
-['Тореадор'].forEach(function(cl){var g=grp('cam-'+cl,cl,{note:cl});
-  Object.keys(PERSON).forEach(function(n){var p=PERSON[n];if(p.clan!==cl)return;
-    if(p.x&&p.sect!=='Камарилья')return;if(!p.x&&court.members.concat(council.members).indexOf(n)<0)return;add(g,n);});
-  cam.kids.push(g.id);});
 grp('adepts','Адепты Хаоса',{sub:'10–15, кочуют',note:'Адепты Хаоса'});ana.kids.push('adepts');
 ['Крейг Мулард','Чарльз Оданго'].forEach(function(n){add(det,n);});
 function inAny(n){return Object.keys(G).some(function(id){return G[id].members.indexOf(n)>=0;});}
