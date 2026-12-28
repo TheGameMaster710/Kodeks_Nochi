@@ -1280,25 +1280,23 @@ body.mp-open .dock.mp-dock,body.mp-open .mp-backdrop{display:block}
 .mp-loc .mp-catbox{margin-top:8px}
 .mp-cathead .dk-x{font-size:13px}
 .mp-cathead .mini{margin-left:auto}
-/* блок «Музыка» в заметке */
-.mn-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}
-.mn-top p{flex:1 1 320px;margin:0;color:var(--ink-dim);font-size:14px;line-height:1.5}
-.mn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.mn-cat{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line);border-radius:var(--r);
-  background:var(--panel);border-top:3px solid var(--mc,var(--acc))}
-.mn-cat.mood-calm{--mc:#7FB5A8}.mn-cat.mood-intrigue{--mc:#D4AF37}.mn-cat.mood-battle{--mc:#E0142F}
-.mn-cat header{display:flex;align-items:baseline;gap:8px}
-.mn-cat header b{font:600 20px/1.15 var(--serif);color:var(--ink)}
-.mn-cat header span{margin-left:auto;font:10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mc)}
-.mn-cat ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.mn-cat li{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:var(--r);background:rgba(255,255,255,.03)}
-.mn-cat li.on{background:rgba(var(--glow),.14)}
-.mn-cat li .t{flex:1;min-width:0;font-size:14px;color:var(--ink)}
-.mn-cat li .d{font:11px/1 var(--mono);color:var(--ink-dim)}
-.mn-play{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--mc,var(--acc));background:none;color:var(--mc,var(--acc));
-  cursor:pointer;font-size:11px;line-height:1;display:grid;place-items:center}
-.mn-play:hover,.mn-cat li.on .mn-play{background:var(--mc,var(--acc));color:#0B0407}
-.mn-cat>.mini{align-self:flex-start}
+/* блок «Музыка» в заметке: строки на бумаге, без рамок и цветов настроения (v2.47) */
+.mn-cat{padding:16px 0 12px;border-bottom:1px dotted var(--line)}
+.mn-cat:first-child{padding-top:4px}
+.mn-cat header{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px}
+.mn-cat header b{font:400 21px/1.25 var(--serif);color:var(--ink)}
+.mn-cat header span{font:400 12px/1.3 var(--serif);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.mn-cat ol{list-style:none;margin:2px 0 0;padding:0}
+.mn-cat li{display:flex;align-items:center;gap:12px;color:var(--ink-dim)}
+.mn-cat li .d{margin-left:auto;font:400 15px/1 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mn-cat li.miss .d{font-style:italic}
+.mn-play{display:flex;align-items:center;gap:12px;min-height:40px;min-width:0;padding:0;border:0;background:none;color:inherit;font:italic 400 17px/1.35 var(--serif);text-align:left;cursor:pointer}
+.mn-play i{flex:none;width:14px;font:normal 12px/1 var(--sans,sans-serif);color:var(--acc);text-align:center}
+.mn-play:hover span,.mn-cat li.on .mn-play span{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px;text-decoration-thickness:1px}
+.mn-save{margin-left:auto;padding:6px 0;border:0;background:none;color:var(--ink-dim);font:400 15px/1.2 var(--serif);cursor:pointer;white-space:nowrap}
+.mn-save:hover,.mn-save.on{color:var(--acc)}
+.mn-save.all{display:block;margin:12px 0 0 auto}
+.mn button:focus-visible{outline:1px solid var(--acc);outline-offset:3px}
 
 /* ── шире и с цветными границами (v2.15): окно проигрывателя; заметка — её цветом, категория — цветом настроения ── */
 .dock.mp-dock{width:min(1040px,calc(100vw - 32px))}

@@ -138,17 +138,18 @@ function mpList(){var box=document.getElementById('mpList'),all=mpLib().filter(f
 /* ── блок «Музыка» на странице заметки ── */
 function musicHtml(x){if(!canGm()||!x.music||!x.music.length)return '';
   var n=0;x.music.forEach(function(c){n+=c.tracks.length;});mpProbe();
-  return section('Музыка',x.music.length+' категории · '+n+' треков','<div class="mn" id="mnBox" data-href="'+esc(location.hash)+'">'+mnInner(x)+'</div>');}
+  return section('Музыка',n+' '+plural(n,'трек','трека','треков'),'<div class="mn" id="mnBox" data-href="'+esc(location.hash)+'">'+mnInner(x)+'</div>');}
 function mnInner(x){var all=x.music.every(function(c){return mpIsSaved(c.id);}),cur=MP.mode?MP.a[MP.cur]._t:null;
-  var h='<div class="mn-top"><p>Сэмпл звучит, пока ты на этой странице, а потом вернётся то, что играло раньше. В проигрыватель сохраняется категория из двух треков или вся заметка целиком.</p>'
-    +'<button class="mini'+(all?' pri':'')+'" type="button" data-mnsave="'+x.music.map(function(c){return c.id;}).join(',')+'" data-on="'+(all?0:1)+'">'+(all?'✓ Вся заметка в плеере':'+ Вся заметка в плеер')+'</button></div><div class="mn-grid">';
-  x.music.forEach(function(c){var s=mpIsSaved(c.id);
-    h+='<article class="mn-cat mood-'+esc(c.mood||'calm')+'"><header><b>'+esc(c.name)+'</b><span>'+esc(MP_MOODS[c.mood]||'')+'</span></header><ol>';
+  function save(ids,on,cls,a,b){return '<button class="mn-save'+cls+(on?' on':'')+'" type="button" data-mnsave="'+ids+'" data-on="'+(on?0:1)+'" title="'+(on?'Убрать из проигрывателя':'Сохранить в проигрыватель')+'">'+(on?a:b)+'</button>';}
+  var h='';
+  x.music.forEach(function(c){
+    h+='<article class="mn-cat"><header><b>'+esc(c.name)+'</b><span>'+esc(MP_MOODS[c.mood]||'')+'</span>'+save(c.id,mpIsSaved(c.id),'','✓ в плеере','+ в плеер')+'</header><ol>';
     c.tracks.forEach(function(t){var pv=MP.mode==='preview'&&cur===t&&MP.on;
-      h+='<li class="'+(pv?'on':'')+'"><button class="mn-play" type="button" data-mnpv="'+t.id+'" aria-label="'+(pv?'Остановить сэмпл':'Сэмпл')+'">'+(pv?'■':'▶')+'</button>'
-        +'<span class="t">'+esc(t.title)+'</span><span class="d">'+(MP.miss[t.id]?'нет файла':MP.dur[t.id]?mpFmt(MP.dur[t.id]):'')+'</span></li>';});
-    h+='</ol><button class="mini'+(s?' pri':'')+'" type="button" data-mnsave="'+c.id+'" data-on="'+(s?0:1)+'" title="'+(s?'Нажми, чтобы убрать из проигрывателя':'Сохранить категорию в проигрыватель')+'">'+(s?'✓ В плеере':'+ В плеер')+'</button></article>';});
-  return h+'</div>';}
+      h+='<li class="'+(pv?'on':'')+(MP.miss[t.id]?' miss':'')+'"><button class="mn-play" type="button" data-mnpv="'+t.id+'" title="'+(pv?'Остановить':'Послушать, пока открыта эта заметка')+'"><i>'+(pv?'■\uFE0E':'▶\uFE0E')+'</i><span>'+esc(t.title)+'</span></button>'
+        +'<span class="d">'+(MP.miss[t.id]?'нет файла':MP.dur[t.id]?mpFmt(MP.dur[t.id]):'')+'</span></li>';});
+    h+='</ol></article>';});
+  if(x.music.length>1)h+=save(x.music.map(function(c){return c.id;}).join(','),all,' all','✓ вся музыка заметки в плеере','+ вся музыка заметки в плеер');
+  return h;}
 function mnRefresh(){var box=document.getElementById('mnBox');if(!box)return;
   var L=mpLib();for(var k=0;k<L.length;k++)if(L[k].href===box.getAttribute('data-href')){box.innerHTML=mnInner(L[k].x);return;}}
 

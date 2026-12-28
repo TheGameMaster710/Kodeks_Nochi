@@ -130,7 +130,7 @@ function note(app){
   var secs=[].slice.call(R.querySelectorAll('section.sec'));
   show(wide()?'notes':'dossier',false);
   /* виджеты с зашитыми тёмными цветами — тёмной вклейкой в книге */
-  secs.forEach(function(s){if(s.querySelector('.web,.mn,.kg-top,canvas'))s.classList.add('gx-plate');});
+  secs.forEach(function(s){if(s.querySelector('.web,.kg-top,canvas'))s.classList.add('gx-plate');});
   /* полка: прокрутка к текущей карточке и стрелки */
   var inn=main.querySelector('.gx-shelf-in');
   if(inn){var cur=inn.querySelector('.on');if(cur)inn.scrollLeft=Math.max(0,cur.offsetLeft-inn.clientWidth/2+cur.offsetWidth/2);
