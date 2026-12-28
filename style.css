@@ -1159,6 +1159,9 @@ html[data-rd="leech"] #app .def .l,html[data-rd="leech"] #app .strip .l{color:#7
 html[data-rd="leech"] #app .portrait{border-radius:2px;border:1px solid #26352A;box-shadow:0 24px 44px -20px #000}
 .sc-lamp .cone{position:absolute;left:50%;top:-6vh;width:min(110vw,1300px);height:88vh;transform:translateX(-50%);background:radial-gradient(ellipse 46% 80% at 50% 0%,rgba(170,214,140,.13),rgba(110,170,100,.05) 52%,transparent 78%);clip-path:polygon(41% 0,59% 0,100% 100%,0 100%);animation:rdLampBreath 6s ease-in-out infinite alternate}
 .sc-lamp .pool{position:absolute;left:50%;bottom:-18vh;width:90vw;height:46vh;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(150,200,120,.07),transparent 70%)}
+.sc-sil.s-palm-1{left:4vw;top:16vh;width:min(20vw,230px);height:min(20vw,230px);opacity:.07;transform:rotate(-14deg)}
+.sc-sil.s-palm-2{right:5vw;bottom:9vh;width:min(24vw,280px);height:min(24vw,280px);opacity:.08;transform:rotate(11deg)}
+html[data-rd="charcoal"]{--rbg:#0A090D;--rbg2:#121016;--rcard:#17141C;--rfg:#E8E3EC;--rmut:#A79FB2;--rline:#2C2636;--ra1:#A07BE6;--ra2:#6A45B8;--ra3:#D9CEEE;--rglow:140,96,226;--rfont:"Cormorant Garamond"}
 .sc-sil.s-lamp-1{right:5vw;top:12vh;width:min(20vw,220px);height:min(20vw,220px);opacity:.07}
 @keyframes rdLampBreath{0%{opacity:.82}50%{opacity:1}100%{opacity:.9}}
 @media (prefers-reduced-motion:reduce){.sc-lamp .cone{animation:none}}

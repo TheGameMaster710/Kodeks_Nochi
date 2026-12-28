@@ -465,7 +465,7 @@ function viewCards(c,focusId){
 }
 
 function membersOf(field,x){var names=[x.name].concat(x.aliases||[]);
-  return allPeople().filter(function(p){return names.indexOf(p[field])>-1;});}
+  return allPeople().filter(function(p){return names.indexOf(p[field])>-1||(field==='sect'&&p.role&&names.indexOf(p.role)>-1);});}
 function personHref(p){return PCS.indexOf(p)>-1?'#/pc/'+p.id:'#/person/'+p.id;}
 function personSub(p){return '<a class="subcard" href="'+personHref(p)+'" style="--c:'+(p.acc||'var(--acc)')+'">'+
   '<span class="k">'+(PCS.indexOf(p)>-1?'персонаж игрока':'личность')+(p.dead?' · ☾ торпор':'')+'</span><h4>'+esc(p.name)+'</h4>'+

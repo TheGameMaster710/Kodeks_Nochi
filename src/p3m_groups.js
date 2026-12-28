@@ -49,8 +49,9 @@ CLAN_COURT.forEach(function(c,i){
   PEOPLE.forEach(function(p){if(p.clan===c.clan&&p.sect===c.sect&&c.sect!=='Вне сект'&&!(c.clan==='Малкавиан'&&c.sect==='Анархи'&&p.name!=='Мэри Таунсвилл'))add(g,p.name);});
   if(home)home.kids.push(id);
 });
-grp('adepts','Адепты Хаоса',{sub:'10–15, кочуют',note:'Адепты Хаоса'});ana.kids.push('adepts');
-['Крейг Мулард','Чарльз Оданго'].forEach(function(n){add(det,n);});
+var ade=grp('adepts','Адепты Хаоса',{sub:'15, кочуют',note:'Адепты Хаоса'});ana.kids.push('adepts');
+['Фабио Лекуро','Арслан Ценк','Касатка','Джонатан'].forEach(function(n){add(ade,n);});
+['Крейг Мулард','Владимир Марлев','Чарльз Оданго'].forEach(function(n){add(det,n);});
 function inAny(n){return Object.keys(G).some(function(id){return G[id].members.indexOf(n)>=0;});}
 RELATIONS.forEach(function(r){if(r.type!=='sire')return;Object.keys(G).forEach(function(id){var g=G[id];
   if(g.members.indexOf(r.a)>=0&&!inAny(r.b)&&person(r.b).clan===person(r.a).clan&&!g.kids.length)add(g,r.b);});});
@@ -59,6 +60,8 @@ var GLINKS=[
  {a:'camarilla',b:'anarchs',type:'enmity',note:'Вражда за город; с 2012 года открыто объявлен договор о Маскараде'},
  {a:'camarilla',b:'detroit',type:'enmity',note:'Детройт Камарилья проиграла Барону Крейгу Муларду'},
  {a:'anarchs',b:'detroit',type:'other',note:'В 1835 году в городе жила анархическая делегация из Детройта'},
+ {a:'adepts',b:'detroit',type:'other',note:'Главная база течения; его глава Владимир Марлев живёт там'},
+ {a:'camarilla',b:'adepts',type:'enmity',note:'Ловит их много лет; у Селены Василиу есть список из пятнадцати имён'},
  {a:'camarilla',b:'gangrel',type:'other',note:'Примоген Гангрел сидит в Совете, хотя клан живёт вне сект'}
 ];
 /* тайные группы и связи групп приходят из слоя мастера (GM_KG, p3i_gm.js) */
