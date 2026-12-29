@@ -2261,6 +2261,11 @@ var PEOPLE=[
   short:'Основатель и глава Адептов Хаоса. Бывший физиолог, который полтора века описывает последние минуты чужих жизней',
   tags:['глава Адептов Хаоса','Детройт','театр','физиолог','последняя минута','тетради','повязка на глазу','жнец'],
   img:'images/marlev.jpg', imgPos:'50% 16%',
+  music:[
+   {name:'Двенадцатый ряд', id:'vm-row', mood:'calm', tracks:[{title:'Silent Observer', id:'vm-row-1', file:'people/Silent_Observer.mp3', gain:.51}]},
+   {name:'Чистая страница', id:'vm-page', mood:'intrigue', tracks:[{title:'Observation Room', id:'vm-page-1', file:'people/Observation_Room.mp3', gain:.42}]},
+   {name:'Пять шагов вперёд', id:'vm-ahead', mood:'battle', tracks:[{title:'Calculated Strike', id:'vm-ahead-1', file:'people/Calculated_Strike.mp3', gain:.56}]}
+  ],
   clan:'Тореадор', sect:'Анархи', role:'Адепт Хаоса',
   concept:[
    ['Место среди Анархов','Основатель и глава [[Адепты Хаоса|Адептов Хаоса]]. Барону Детройта не служит'],
