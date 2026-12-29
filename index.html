@@ -2,13 +2,13 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v2.48">
+<meta name="version" content="v2.49">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кодекс Ночи — хроника V5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2.48">
+<link rel="stylesheet" href="style.css?v=2.49">
 <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore-compat.js"></script>
@@ -106,7 +106,7 @@
   <div class="sess-body" id="sessBody"></div>
 </aside>
 
-<script src="data.js?v=2.48"></script>
+<script src="data.js?v=2.49"></script>
 <script>
 
 var CATS=[
@@ -4569,7 +4569,7 @@ CLAN_COURT.forEach(function(c,i){
   if(home)home.kids.push(id);
 });
 var ade=grp('adepts','Адепты Хаоса',{sub:'15, кочуют',note:'Адепты Хаоса'});ana.kids.push('adepts');
-['Фабио Лекуро','Арслан Ценк','Касатка','Джонатан'].forEach(function(n){add(ade,n);});
+['Фабио Лекуро','Арслан','Касатка','Джонатан'].forEach(function(n){add(ade,n);});
 ['Крейг Мулард','Владимир Марлев','Чарльз Оданго'].forEach(function(n){add(det,n);});
 function inAny(n){return Object.keys(G).some(function(id){return G[id].members.indexOf(n)>=0;});}
 RELATIONS.forEach(function(r){if(r.type!=='sire')return;Object.keys(G).forEach(function(id){var g=G[id];

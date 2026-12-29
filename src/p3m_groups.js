@@ -50,7 +50,7 @@ CLAN_COURT.forEach(function(c,i){
   if(home)home.kids.push(id);
 });
 var ade=grp('adepts','Адепты Хаоса',{sub:'15, кочуют',note:'Адепты Хаоса'});ana.kids.push('adepts');
-['Фабио Лекуро','Арслан Ценк','Касатка','Джонатан'].forEach(function(n){add(ade,n);});
+['Фабио Лекуро','Арслан','Касатка','Джонатан'].forEach(function(n){add(ade,n);});
 ['Крейг Мулард','Владимир Марлев','Чарльз Оданго'].forEach(function(n){add(det,n);});
 function inAny(n){return Object.keys(G).some(function(id){return G[id].members.indexOf(n)>=0;});}
 RELATIONS.forEach(function(r){if(r.type!=='sire')return;Object.keys(G).forEach(function(id){var g=G[id];
