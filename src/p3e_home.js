@@ -17,7 +17,7 @@ function journalHtml(){
 function viewHome(anchor){
   setTheme(null);crumbs.innerHTML='/ титул';
   var C=CHRONICLE,v=masqNow(),L=masqLevel(v);
-  var cats=CATS.slice().sort(function(a,b){return b.arr.length-a.arr.length;}).map(function(c){var n=c.arr.length,g=ghostCount(c);
+  var cats=CATS.slice().sort(function(a,b){return doneCount(b)-doneCount(a);}).map(function(c){var n=doneCount(c),g=ghostCount(c);
     return '<a class="cat" href="#/cat/'+c.id+'" style="--c:'+c.c+'">'+icon(c.ico)+'<span class="badge'+(n?'':' zero')+'">'+n+' зап.</span>'+
       (g?'<span class="badge gh">'+g+' '+plural(g,'призрак','призрака','призраков')+'</span>':'')+
       '<span class="k">РАЗДЕЛ</span><h3>'+esc(c.name)+'</h3><div class="d">'+esc(c.d)+'</div><div class="arrow">ОТКРЫТЬ →</div></a>';}).join('');
@@ -53,7 +53,7 @@ function viewHome(anchor){
   document.getElementById('footL').textContent='Кодекс Ночи'+(C.title?' — '+C.title:'')+' · рабочая энциклопедия хроники';
   if(anchor){var el=document.getElementById(anchor);if(el)requestAnimationFrame(function(){el.scrollIntoView({block:'start',behavior:'smooth'});});}
 }
-function totalNotes(){var n=PCS.length;CATS.forEach(function(c){n+=c.arr.length;});return n;}
+function totalNotes(){var n=PCS.length;CATS.forEach(function(c){n+=doneCount(c);});return n;}
 
 function tmin(s){var m=/^(\d{1,2}):(\d{2})$/.exec(s||'');return m?(+m[1])*60+(+m[2]):null;}
 function fmtT(m){m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60);}

@@ -82,7 +82,7 @@ function viewEntry(c,id){
     if(x.track) top+=section('Трекеры','сохраняются в браузере',trackerHtml(x));
   }
   app.innerHTML='<div class="wrap rise"><a class="back" href="#/cat/'+c.id+'">← '+esc(c.name.toLowerCase())+'</a>'+gmToggleHtml()+
-    (c.id==='places'?top:'')+jcard(x,eyebrow,strip,'',/^(people|threats)$/.test(c.id)?numOf(c.arr,x):null)+(c.id!=='places'?top:'')+mid+commonTail(x)+'<div class="u-h30"></div></div>';
+    (c.id==='places'?top:'')+jcard(x,eyebrow+(x.draft?' · призрак, своей заметки ещё нет':''),strip,'',/^(people|threats)$/.test(c.id)?numOf(c.arr,x):null)+(c.id!=='places'?top:'')+mid+commonTail(x)+'<div class="u-h30"></div></div>';
   wireTrackers(app);
 }
 
@@ -135,26 +135,29 @@ function viewPC(id){
 function viewPlaces(){
   var c=catById('places'),dc=catById('domains');
   function kindChip(x){return x.kind&&DOMAIN_KINDS[x.kind]?'<span class="chip hot">'+esc(DOMAIN_KINDS[x.kind][0])+'</span>':'';}
-  function placeRow(p){return '<li><a class="lrow" href="#/place/'+p.id+'" style="--c:'+(p.acc||c.c)+'"><span class="nm">'+esc(p.name)+'</span>'+
-    '<span class="ds">'+inl(p.short||'')+'</span><span class="meta">'+kindChip(p)+'</span></a></li>';}
+  function draftChip(x){return x.draft?'<span class="chip">призрак</span>':'';}
+  function readyChip(arr,one,few,many){var n=arr.length,r=arr.filter(function(x){return !x.draft;}).length;
+    return n?'<span class="chip">'+n+' '+plural(n,one,few,many)+' · готово '+r+'</span>':'';}
+  function placeRow(p){return '<li><a class="lrow'+(p.draft?' ghost':'')+'" href="#/place/'+p.id+'" style="--c:'+(p.acc||c.c)+'"><span class="nm">'+esc(p.name)+'</span>'+
+    '<span class="ds">'+inl(p.short||'')+'</span><span class="meta">'+draftChip(p)+kindChip(p)+'</span></a></li>';}
   function domRow(d){
     var inner=PLACES.filter(function(p){return p.domain===d.id;}).map(placeRow).join('')+DOMAINS.filter(function(x){return x.domain===d.id;}).map(domRow).join('');
-    return '<li><a class="lrow dom" href="#/domain/'+d.id+'" style="--c:'+dc.c+'"><span class="nm">'+esc(d.name)+'</span>'+
-      '<span class="ds">'+inl(d.short||'')+'</span><span class="meta"><span class="chip">домен</span>'+kindChip(d)+'</span></a>'+(inner?'<ul>'+inner+'</ul>':'')+'</li>';}
+    return '<li><a class="lrow dom'+(d.draft?' ghost':'')+'" href="#/domain/'+d.id+'" style="--c:'+dc.c+'"><span class="nm">'+esc(d.name)+'</span>'+
+      '<span class="ds">'+inl(d.short||'')+'</span><span class="meta">'+draftChip(d)+'<span class="chip">домен</span>'+kindChip(d)+'</span></a>'+(inner?'<ul>'+inner+'</ul>':'')+'</li>';}
   var areas=(CITY_MAP.areas||[]).slice();
   PLACES.concat(DOMAINS).forEach(function(x){if(x.area&&areas.indexOf(x.area)<0)areas.push(x.area);});
   var tree=areas.map(function(a){
     var pl=PLACES.filter(function(p){return p.area===a&&!(p.domain&&findIn(DOMAINS,p.domain));}),
       dm=DOMAINS.filter(function(d){return d.area===a&&!(d.domain&&findIn(DOMAINS,d.domain));});
-    var n=PLACES.filter(function(p){return p.area===a;}).length,nd=DOMAINS.filter(function(d){return d.area===a;}).length;
+    var na=PLACES.filter(function(p){return p.area===a;}),nda=DOMAINS.filter(function(d){return d.area===a;}),n=na.length,nd=nda.length;
     return '<li><div class="lrow area"><span class="nm">'+esc(a)+'</span><span class="ds">'+(n||nd?'':'Здесь пока ничего не отмечено')+'</span><span class="meta">'+
-      (n?'<span class="chip">'+n+' '+plural(n,'локация','локации','локаций')+'</span>':'')+(nd?'<span class="chip">'+nd+' '+plural(nd,'домен','домена','доменов')+'</span>':'')+'</span></div>'+
+      readyChip(na,'локация','локации','локаций')+readyChip(nda,'домен','домена','доменов')+'</span></div>'+
       (pl.length||dm.length?'<ul>'+pl.map(placeRow).join('')+dm.map(domRow).join('')+'</ul>':'')+'</li>';}).join('');
   var loose=PLACES.filter(function(p){return !p.area;});
   var topGh=(GHOSTS.places||[]).filter(function(g){return !LINKS[g];});
   var rest=loose.map(placeRow).join('')+topGh.map(function(g){return '<li><div class="lrow ghost"><span class="nm">'+esc(g)+'</span><span class="ds">заметки нет</span></div></li>';}).join('');
   listShell(c,(PLACES.length||topGh.length)?'<ul class="ltree">'+tree+(rest?'<li><div class="lrow area"><span class="nm">Район не указан</span></div><ul>'+rest+'</ul></li>':'')+'</ul>'+
-    '<p class="hint">Районы — как на карте города. Внутри района сначала здания вне чьих-либо доменов, потом домены, а в доменах — здания, которые стоят на их территории. Домены открываются своими страницами.</p>'
+    '<p class="hint">Районы — как на карте города. Внутри района сначала здания вне чьих-либо доменов, потом домены, а в доменах — здания, которые стоят на их территории. Домены открываются своими страницами.</p><p class="hint">Призраки собраны из упоминаний в других заметках: открыть их можно, но своя заметка ещё не написана.</p>'
     :emptyBox('Локаций пока нет','Здесь появятся здания хроники: клубы, убежища, места сбора.'));
 }
 function viewDomains(){
@@ -220,9 +223,9 @@ function viewDomains(){
 }
 function domainCard(c,x){
   var ch=chipsFor(c,x);
-  return '<div class="god-card'+(x.dead?' dead':'')+'" style="--c:'+(x.acc||c.c)+'">'+
+  return '<div class="god-card'+(x.dead?' dead':'')+(x.draft?' ghost':'')+'" style="--c:'+(x.acc||c.c)+'">'+
     '<a class="dc-body" href="#/'+c.route+'/'+x.id+'">'+
-    '<span class="k">'+numOf(c.arr,x)+' · '+esc(c.one.toUpperCase())+(x.dead?' · ☾ торпор':'')+'</span><h3>'+esc(x.name)+'</h3>'+
+    '<span class="k">'+numOf(c.arr,x)+' · '+esc(c.one.toUpperCase())+(x.draft?' · ПРИЗРАК':'')+(x.dead?' · ☾ торпор':'')+'</span><h3>'+esc(x.name)+'</h3>'+
     (x.short?'<p class="pr">'+inl(x.short)+'</p>':'')+
     '<div class="foot">'+ch.map(function(v,i){return '<span class="chip'+(i===0?' hot':'')+'">'+esc(v)+'</span>';}).join('')+'</div></a>'+
     (x.shape||x.point?'<button type="button" class="dc-showmap" data-id="'+esc(x.id)+'">Показать на карте</button>':'')+

@@ -364,16 +364,19 @@ function ghostCard(label,name,chips,note){
     (note?'<p class="pr">'+esc(note)+'</p>':'')+
     '<div class="foot">'+(chips||[]).map(function(v){return '<span class="chip">'+esc(v)+'</span>';}).join('')+'</div></div>';
 }
+/* draft:true у записи — призрак: текст собран из других заметок, своего интервью не было. В счёт готовых не идёт. */
+function draftCount(c){return c.arr.filter(function(x){return x.draft;}).length;}
+function doneCount(c){return c.arr.length-draftCount(c);}
 function ghostCount(c){
   if(c.id==='clans') return CLAN_REF.filter(function(r){return !LINKS[r[0]];}).length;
   if(c.id==='disciplines') return DISC_REF.filter(function(r){return !LINKS[r[0]];}).length;
-  return (GHOSTS[c.id]||[]).filter(function(n){return !LINKS[n];}).length;
+  return (GHOSTS[c.id]||[]).filter(function(n){return !LINKS[n];}).length+draftCount(c);
 }
 function listShell(c,inner,count){
   crumb([[c.name]]);
   app.innerHTML='<section class="sec"><div class="wrap rise"><a class="back" href="#/">← к титулу</a>'+
     '<div class="u-mt22 sec-head"><h2>'+esc(c.name)+'</h2><span class="eyebrow">'+
-    (count==null?c.arr.length:count)+' '+plural(count==null?c.arr.length:count,'запись','записи','записей')+'</span></div>'+
+    (count==null?doneCount(c):count)+' '+plural(count==null?doneCount(c):count,'запись','записи','записей')+(draftCount(c)?' · '+draftCount(c)+' '+plural(draftCount(c),'призрак','призрака','призраков'):'')+'</span></div>'+
     '<p class="u-m0-0-30 lede">'+esc(c.lede)+'</p>'+inner+'</div></section>';
 }
 

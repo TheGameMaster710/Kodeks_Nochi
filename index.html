@@ -2,13 +2,13 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="v2.49">
+<meta name="version" content="v2.50">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кодекс Ночи — хроника V5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2.49">
+<link rel="stylesheet" href="style.css?v=2.50">
 <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore-compat.js"></script>
@@ -106,7 +106,7 @@
   <div class="sess-body" id="sessBody"></div>
 </aside>
 
-<script src="data.js?v=2.49"></script>
+<script src="data.js?v=2.50"></script>
 <script>
 
 var CATS=[
@@ -474,16 +474,19 @@ function ghostCard(label,name,chips,note){
     (note?'<p class="pr">'+esc(note)+'</p>':'')+
     '<div class="foot">'+(chips||[]).map(function(v){return '<span class="chip">'+esc(v)+'</span>';}).join('')+'</div></div>';
 }
+/* draft:true у записи — призрак: текст собран из других заметок, своего интервью не было. В счёт готовых не идёт. */
+function draftCount(c){return c.arr.filter(function(x){return x.draft;}).length;}
+function doneCount(c){return c.arr.length-draftCount(c);}
 function ghostCount(c){
   if(c.id==='clans') return CLAN_REF.filter(function(r){return !LINKS[r[0]];}).length;
   if(c.id==='disciplines') return DISC_REF.filter(function(r){return !LINKS[r[0]];}).length;
-  return (GHOSTS[c.id]||[]).filter(function(n){return !LINKS[n];}).length;
+  return (GHOSTS[c.id]||[]).filter(function(n){return !LINKS[n];}).length+draftCount(c);
 }
 function listShell(c,inner,count){
   crumb([[c.name]]);
   app.innerHTML='<section class="sec"><div class="wrap rise"><a class="back" href="#/">← к титулу</a>'+
     '<div class="u-mt22 sec-head"><h2>'+esc(c.name)+'</h2><span class="eyebrow">'+
-    (count==null?c.arr.length:count)+' '+plural(count==null?c.arr.length:count,'запись','записи','записей')+'</span></div>'+
+    (count==null?doneCount(c):count)+' '+plural(count==null?doneCount(c):count,'запись','записи','записей')+(draftCount(c)?' · '+draftCount(c)+' '+plural(draftCount(c),'призрак','призрака','призраков'):'')+'</span></div>'+
     '<p class="u-m0-0-30 lede">'+esc(c.lede)+'</p>'+inner+'</div></section>';
 }
 
@@ -690,7 +693,7 @@ function viewEntry(c,id){
     if(x.track) top+=section('Трекеры','сохраняются в браузере',trackerHtml(x));
   }
   app.innerHTML='<div class="wrap rise"><a class="back" href="#/cat/'+c.id+'">← '+esc(c.name.toLowerCase())+'</a>'+gmToggleHtml()+
-    (c.id==='places'?top:'')+jcard(x,eyebrow,strip,'',/^(people|threats)$/.test(c.id)?numOf(c.arr,x):null)+(c.id!=='places'?top:'')+mid+commonTail(x)+'<div class="u-h30"></div></div>';
+    (c.id==='places'?top:'')+jcard(x,eyebrow+(x.draft?' · призрак, своей заметки ещё нет':''),strip,'',/^(people|threats)$/.test(c.id)?numOf(c.arr,x):null)+(c.id!=='places'?top:'')+mid+commonTail(x)+'<div class="u-h30"></div></div>';
   wireTrackers(app);
 }
 
@@ -743,26 +746,29 @@ function viewPC(id){
 function viewPlaces(){
   var c=catById('places'),dc=catById('domains');
   function kindChip(x){return x.kind&&DOMAIN_KINDS[x.kind]?'<span class="chip hot">'+esc(DOMAIN_KINDS[x.kind][0])+'</span>':'';}
-  function placeRow(p){return '<li><a class="lrow" href="#/place/'+p.id+'" style="--c:'+(p.acc||c.c)+'"><span class="nm">'+esc(p.name)+'</span>'+
-    '<span class="ds">'+inl(p.short||'')+'</span><span class="meta">'+kindChip(p)+'</span></a></li>';}
+  function draftChip(x){return x.draft?'<span class="chip">призрак</span>':'';}
+  function readyChip(arr,one,few,many){var n=arr.length,r=arr.filter(function(x){return !x.draft;}).length;
+    return n?'<span class="chip">'+n+' '+plural(n,one,few,many)+' · готово '+r+'</span>':'';}
+  function placeRow(p){return '<li><a class="lrow'+(p.draft?' ghost':'')+'" href="#/place/'+p.id+'" style="--c:'+(p.acc||c.c)+'"><span class="nm">'+esc(p.name)+'</span>'+
+    '<span class="ds">'+inl(p.short||'')+'</span><span class="meta">'+draftChip(p)+kindChip(p)+'</span></a></li>';}
   function domRow(d){
     var inner=PLACES.filter(function(p){return p.domain===d.id;}).map(placeRow).join('')+DOMAINS.filter(function(x){return x.domain===d.id;}).map(domRow).join('');
-    return '<li><a class="lrow dom" href="#/domain/'+d.id+'" style="--c:'+dc.c+'"><span class="nm">'+esc(d.name)+'</span>'+
-      '<span class="ds">'+inl(d.short||'')+'</span><span class="meta"><span class="chip">домен</span>'+kindChip(d)+'</span></a>'+(inner?'<ul>'+inner+'</ul>':'')+'</li>';}
+    return '<li><a class="lrow dom'+(d.draft?' ghost':'')+'" href="#/domain/'+d.id+'" style="--c:'+dc.c+'"><span class="nm">'+esc(d.name)+'</span>'+
+      '<span class="ds">'+inl(d.short||'')+'</span><span class="meta">'+draftChip(d)+'<span class="chip">домен</span>'+kindChip(d)+'</span></a>'+(inner?'<ul>'+inner+'</ul>':'')+'</li>';}
   var areas=(CITY_MAP.areas||[]).slice();
   PLACES.concat(DOMAINS).forEach(function(x){if(x.area&&areas.indexOf(x.area)<0)areas.push(x.area);});
   var tree=areas.map(function(a){
     var pl=PLACES.filter(function(p){return p.area===a&&!(p.domain&&findIn(DOMAINS,p.domain));}),
       dm=DOMAINS.filter(function(d){return d.area===a&&!(d.domain&&findIn(DOMAINS,d.domain));});
-    var n=PLACES.filter(function(p){return p.area===a;}).length,nd=DOMAINS.filter(function(d){return d.area===a;}).length;
+    var na=PLACES.filter(function(p){return p.area===a;}),nda=DOMAINS.filter(function(d){return d.area===a;}),n=na.length,nd=nda.length;
     return '<li><div class="lrow area"><span class="nm">'+esc(a)+'</span><span class="ds">'+(n||nd?'':'Здесь пока ничего не отмечено')+'</span><span class="meta">'+
-      (n?'<span class="chip">'+n+' '+plural(n,'локация','локации','локаций')+'</span>':'')+(nd?'<span class="chip">'+nd+' '+plural(nd,'домен','домена','доменов')+'</span>':'')+'</span></div>'+
+      readyChip(na,'локация','локации','локаций')+readyChip(nda,'домен','домена','доменов')+'</span></div>'+
       (pl.length||dm.length?'<ul>'+pl.map(placeRow).join('')+dm.map(domRow).join('')+'</ul>':'')+'</li>';}).join('');
   var loose=PLACES.filter(function(p){return !p.area;});
   var topGh=(GHOSTS.places||[]).filter(function(g){return !LINKS[g];});
   var rest=loose.map(placeRow).join('')+topGh.map(function(g){return '<li><div class="lrow ghost"><span class="nm">'+esc(g)+'</span><span class="ds">заметки нет</span></div></li>';}).join('');
   listShell(c,(PLACES.length||topGh.length)?'<ul class="ltree">'+tree+(rest?'<li><div class="lrow area"><span class="nm">Район не указан</span></div><ul>'+rest+'</ul></li>':'')+'</ul>'+
-    '<p class="hint">Районы — как на карте города. Внутри района сначала здания вне чьих-либо доменов, потом домены, а в доменах — здания, которые стоят на их территории. Домены открываются своими страницами.</p>'
+    '<p class="hint">Районы — как на карте города. Внутри района сначала здания вне чьих-либо доменов, потом домены, а в доменах — здания, которые стоят на их территории. Домены открываются своими страницами.</p><p class="hint">Призраки собраны из упоминаний в других заметках: открыть их можно, но своя заметка ещё не написана.</p>'
     :emptyBox('Локаций пока нет','Здесь появятся здания хроники: клубы, убежища, места сбора.'));
 }
 function viewDomains(){
@@ -828,9 +834,9 @@ function viewDomains(){
 }
 function domainCard(c,x){
   var ch=chipsFor(c,x);
-  return '<div class="god-card'+(x.dead?' dead':'')+'" style="--c:'+(x.acc||c.c)+'">'+
+  return '<div class="god-card'+(x.dead?' dead':'')+(x.draft?' ghost':'')+'" style="--c:'+(x.acc||c.c)+'">'+
     '<a class="dc-body" href="#/'+c.route+'/'+x.id+'">'+
-    '<span class="k">'+numOf(c.arr,x)+' · '+esc(c.one.toUpperCase())+(x.dead?' · ☾ торпор':'')+'</span><h3>'+esc(x.name)+'</h3>'+
+    '<span class="k">'+numOf(c.arr,x)+' · '+esc(c.one.toUpperCase())+(x.draft?' · ПРИЗРАК':'')+(x.dead?' · ☾ торпор':'')+'</span><h3>'+esc(x.name)+'</h3>'+
     (x.short?'<p class="pr">'+inl(x.short)+'</p>':'')+
     '<div class="foot">'+ch.map(function(v,i){return '<span class="chip'+(i===0?' hot':'')+'">'+esc(v)+'</span>';}).join('')+'</div></a>'+
     (x.shape||x.point?'<button type="button" class="dc-showmap" data-id="'+esc(x.id)+'">Показать на карте</button>':'')+
@@ -4846,7 +4852,7 @@ function journalHtml(){
 function viewHome(anchor){
   setTheme(null);crumbs.innerHTML='/ титул';
   var C=CHRONICLE,v=masqNow(),L=masqLevel(v);
-  var cats=CATS.slice().sort(function(a,b){return b.arr.length-a.arr.length;}).map(function(c){var n=c.arr.length,g=ghostCount(c);
+  var cats=CATS.slice().sort(function(a,b){return doneCount(b)-doneCount(a);}).map(function(c){var n=doneCount(c),g=ghostCount(c);
     return '<a class="cat" href="#/cat/'+c.id+'" style="--c:'+c.c+'">'+icon(c.ico)+'<span class="badge'+(n?'':' zero')+'">'+n+' зап.</span>'+
       (g?'<span class="badge gh">'+g+' '+plural(g,'призрак','призрака','призраков')+'</span>':'')+
       '<span class="k">РАЗДЕЛ</span><h3>'+esc(c.name)+'</h3><div class="d">'+esc(c.d)+'</div><div class="arrow">ОТКРЫТЬ →</div></a>';}).join('');
@@ -4882,7 +4888,7 @@ function viewHome(anchor){
   document.getElementById('footL').textContent='Кодекс Ночи'+(C.title?' — '+C.title:'')+' · рабочая энциклопедия хроники';
   if(anchor){var el=document.getElementById(anchor);if(el)requestAnimationFrame(function(){el.scrollIntoView({block:'start',behavior:'smooth'});});}
 }
-function totalNotes(){var n=PCS.length;CATS.forEach(function(c){n+=c.arr.length;});return n;}
+function totalNotes(){var n=PCS.length;CATS.forEach(function(c){n+=doneCount(c);});return n;}
 
 function tmin(s){var m=/^(\d{1,2}):(\d{2})$/.exec(s||'');return m?(+m[1])*60+(+m[2]):null;}
 function fmtT(m){m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60);}
@@ -5155,7 +5161,7 @@ function atlas(app){
 /* — запись: ящик каталога (ref: «Journal — The Casebook») — */
 function railHtml(cur){
   var notes=0,all=0;
-  var items=CATS.map(function(c){var n=c.arr.length,g=0;try{g=ghostCount(c)||0;}catch(e){}
+  var items=CATS.map(function(c){var n=doneCount(c),g=0;try{g=ghostCount(c)||0;}catch(e){}
     notes+=n;all+=n+g;
     return '<a href="#/cat/'+c.id+'"'+(c===cur?' class="on" aria-current="true"':'')+' style="--c:'+c.c+'">'+(art(c.id,'gx-ri')||icon(c.ico,'gx-ri'))+
       '<span class="nm">'+esc(c.name)+'</span><span class="ct">'+n+(g?'<small>/'+(n+g)+'</small>':'')+'</span></a>';}).join('');

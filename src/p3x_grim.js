@@ -81,7 +81,7 @@ function atlas(app){
 /* — запись: ящик каталога (ref: «Journal — The Casebook») — */
 function railHtml(cur){
   var notes=0,all=0;
-  var items=CATS.map(function(c){var n=c.arr.length,g=0;try{g=ghostCount(c)||0;}catch(e){}
+  var items=CATS.map(function(c){var n=doneCount(c),g=0;try{g=ghostCount(c)||0;}catch(e){}
     notes+=n;all+=n+g;
     return '<a href="#/cat/'+c.id+'"'+(c===cur?' class="on" aria-current="true"':'')+' style="--c:'+c.c+'">'+(art(c.id,'gx-ri')||icon(c.ico,'gx-ri'))+
       '<span class="nm">'+esc(c.name)+'</span><span class="ct">'+n+(g?'<small>/'+(n+g)+'</small>':'')+'</span></a>';}).join('');
