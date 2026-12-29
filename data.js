@@ -2261,6 +2261,11 @@ var PEOPLE=[
   short:'Адепт Хаоса и хозяйка приложения «Королева роз», через которое город заказывает спутниц на вечер',
   tags:['Адепт Хаоса','Королева роз','приложение','Детройт','Османская империя','уголь','кружевная маска','пурпурная шаль'],
   img:'images/arslan.jpg', imgPos:'50% 14%',
+  music:[
+   {name:'Приём у хозяйки', id:'ar-parlor', mood:'calm', tracks:[{title:'Courtly Shadow', id:'ar-parlor-1', file:'people/Courtly_Shadow.mp3', gain:.51}]},
+   {name:'Тихий разговор', id:'ar-whisper', mood:'intrigue', tracks:[{title:'Soft Extortion', id:'ar-whisper-1', file:'people/Soft_Extortion.mp3', gain:.42}]},
+   {name:'Последний гость', id:'ar-guest', mood:'battle', tracks:[{title:'Vengeance Strike', id:'ar-guest-1', file:'people/Vengeance_Strike.mp3', gain:.57}]}
+  ],
   clan:'Тореадор', sect:'Анархи', role:'Адепт Хаоса', sire:'Нигяр',
   concept:[
    ['Место среди Анархов','[[Адепты Хаоса|Адепт Хаоса]] и хозяйка приложения «Королева роз»'],
